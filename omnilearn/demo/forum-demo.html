@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Diskusi - OmniLearn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .nested-reply { margin-left: 3rem; }
+        .reply-animation { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="index.html" class="text-2xl font-bold text-indigo-600">OmniLearn</a>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="index.html" class="text-gray-500 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Beranda</a>
+                        <a href="#" class="text-gray-500 hover:text-indigo-600 px-3 py-2 text-sm font-medium">My Courses</a>
+                        <a href="#" class="text-gray-900 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Forum</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-500 hover:text-gray-700 relative">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">2</span>
+                    </button>
+                    <img src="https://via.placeholder.com/32" alt="Profile" class="w-8 h-8 rounded-full">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Course Forum Header -->
+    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-white">
+                <h1 class="text-3xl font-bold mb-2">Forum Diskusi: React Development Course</h1>
+                <p class="text-indigo-100">Diskusikan materi, tanyakan pertanyaan, dan berbagi pengetahuan dengan sesama pelajar</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Sidebar -->
+            <div class="lg:col-span-1">
+                <!-- Create Discussion -->
+                <button class="w-full bg-indigo-600 text-white px-4 py-3 rounded-lg hover:bg-indigo-700 transition duration-200 mb-6" onclick="openNewDiscussion()">
+                    <i class="fas fa-plus mr-2"></i>Buat Diskusi Baru
+                </button>
+
+                <!-- Filters -->
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Filter Diskusi</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center cursor-pointer">
+                            <input type="radio" name="filter" class="text-indigo-600" checked>
+                            <span class="ml-2 text-gray-700">Semua Diskusi</span>
+                            <span class="ml-auto bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs">156</span>
+                        </label>
+                        <label class="flex items-center cursor-pointer">
+                            <input type="radio" name="filter" class="text-indigo-600">
+                            <span class="ml-2 text-gray-700">Belum Terjawab</span>
+                            <span class="ml-auto bg-yellow-100 text-yellow-600 px-2 py-1 rounded-full text-xs">23</span>
+                        </label>
+                        <label class="flex items-center cursor-pointer">
+                            <input type="radio" name="filter" class="text-indigo-600">
+                            <span class="ml-2 text-gray-700">Terjawab</span>
+                            <span class="ml-auto bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs">133</span>
+                        </label>
+                        <label class="flex items-center cursor-pointer">
+                            <input type="radio" name="filter" class="text-indigo-600">
+                            <span class="ml-2 text-gray-700">Diskusi Saya</span>
+                            <span class="ml-auto bg-blue-100 text-blue-600 px-2 py-1 rounded-full text-xs">12</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Kategori</h3>
+                    <div class="space-y-2">
+                        <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 flex items-center justify-between">
+                            <span class="text-gray-700">General</span>
+                            <span class="text-gray-500 text-sm">45</span>
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 flex items-center justify-between">
+                            <span class="text-gray-700">Help</span>
+                            <span class="text-gray-500 text-sm">67</span>
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 flex items-center justify-between">
+                            <span class="text-gray-700">Homework</span>
+                            <span class="text-gray-500 text-sm">23</span>
+                        </button>
+                        <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-50 flex items-center justify-between">
+                            <span class="text-gray-700">Resources</span>
+                            <span class="text-gray-500 text-sm">21</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Popular Tags -->
+                <div class="bg-white rounded-lg shadow-md p-6 mt-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Popular Tags</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">#hooks</span>
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">#state</span>
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">#props</span>
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">#lifecycle</span>
+                        <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">#redux</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Forum Content -->
+            <div class="lg:col-span-3">
+                <!-- Search Bar -->
+                <div class="bg-white rounded-lg shadow-md p-4 mb-6">
+                    <div class="flex gap-4">
+                        <div class="flex-1 relative">
+                            <input type="text" placeholder="Cari diskusi..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                        <select class="border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500">
+                            <option>Terbaru</option>
+                            <option>Paling Populer</option>
+                            <option>Paling Banyak Reply</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pinned Discussion -->
+                <div class="bg-yellow-50 border-2 border-yellow-200 rounded-lg p-6 mb-6">
+                    <div class="flex items-start gap-4">
+                        <img src="https://via.placeholder.com/48" alt="Instructor" class="w-12 h-12 rounded-full">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-thumbtack text-yellow-600"></i>
+                                <h3 class="text-lg font-semibold text-gray-900">Welcome to React Course Forum!</h3>
+                                <span class="bg-purple-100 text-purple-600 px-2 py-1 rounded-full text-xs font-medium">Instructor</span>
+                            </div>
+                            <p class="text-gray-700 mb-3">
+                                Selamat datang di forum diskusi React Course! Gunakan forum ini untuk bertanya, berbagi pengetahuan, dan berdiskusi dengan sesama pelajar. Saya akan monitoring forum ini secara regular.
+                            </p>
+                            <div class="flex items-center gap-6 text-sm text-gray-500">
+                                <span><i class="fas fa-user mr-1"></i> John Doe (Instructor)</span>
+                                <span><i class="fas fa-clock mr-1"></i> Pinned</span>
+                                <span><i class="fas fa-eye mr-1"></i> 523 views</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discussion List -->
+                <div class="space-y-4">
+                    <!-- Discussion 1 - Answered -->
+                    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-300 cursor-pointer" onclick="openDiscussion()">
+                        <div class="flex items-start gap-4">
+                            <img src="https://via.placeholder.com/48" alt="User" class="w-12 h-12 rounded-full">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <h3 class="text-lg font-semibold text-gray-900 hover:text-indigo-600">Bagaimana cara handle async data di useEffect?</h3>
+                                    <span class="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs font-medium">
+                                        <i class="fas fa-check mr-1"></i>Terjawab
+                                    </span>
+                                </div>
+                                <p class="text-gray-700 mb-3 line-clamp-2">
+                                    Saya kesulitan memahami bagaimana cara yang benar untuk fetch data dari API di dalam useEffect. Saya sudah coba beberapa cara tapi selalu dapat warning...
+                                </p>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs">#hooks</span>
+                                    <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs">#async</span>
+                                    <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs">#useEffect</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-6 text-sm text-gray-500">
+                                        <span><i class="fas fa-user mr-1"></i> Sarah Johnson</span>
+                                        <span><i class="fas fa-clock mr-1"></i> 2 jam lalu</span>
+                                        <span><i class="fas fa-comment mr-1"></i> 8 replies</span>
+                                        <span><i class="fas fa-eye mr-1"></i> 145 views</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button class="text-gray-500 hover:text-indigo-600">
+                                            <i class="fas fa-thumbs-up"></i> 12
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Discussion 2 - Unanswered -->
+                    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-300 cursor-pointer">
+                        <div class="flex items-start gap-4">
+                            <img src="https://via.placeholder.com/48" alt="User" class="w-12 h-12 rounded-full">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <h3 class="text-lg font-semibold text-gray-900 hover:text-indigo-600">Redux vs Context API untuk state management?</h3>
+                                    <span class="bg-yellow-100 text-yellow-600 px-2 py-1 rounded-full text-xs font-medium">
+                                        <i class="fas fa-question-circle mr-1"></i>Belum Terjawab
+                                    </span>
+                                </div>
+                                <p class="text-gray-700 mb-3 line-clamp-2">
+                                    Untuk project skala medium, lebih baik pakai Redux atau Context API saja? Saya baca-baca katanya Context API sudah cukup untuk kebanyakan use case...
+                                </p>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs">#redux</span>
+                                    <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs">#context</span>
+                                    <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs">#state-management</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-6 text-sm text-gray-500">
+                                        <span><i class="fas fa-user mr-1"></i> Mike Chen</span>
+                                        <span><i class="fas fa-clock mr-1"></i> 5 jam lalu</span>
+                                        <span><i class="fas fa-comment mr-1"></i> 3 replies</span>
+                                        <span><i class="fas fa-eye mr-1"></i> 89 views</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button class="text-gray-500 hover:text-indigo-600">
+                                            <i class="fas fa-thumbs-up"></i> 8
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Discussion 3 - Hot Topic -->
+                    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-300 cursor-pointer border-l-4 border-red-500">
+                        <div class="flex items-start gap-4">
+                            <img src="https://via.placeholder.com/48" alt="User" class="w-12 h-12 rounded-full">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <h3 class="text-lg font-semibold text-gray-900 hover:text-indigo-600">Best practices untuk struktur folder React project?</h3>
+                                    <span class="bg-red-100 text-red-600 px-2 py-1 rounded-full text-xs font-medium">
+                                        <i class="fas fa-fire mr-1"></i>Hot
+                                    </span>
+                                </div>
+                                <p class="text-gray-700 mb-3 line-clamp-2">
+                                    Share dong struktur folder React project kalian! Saya masih bingung cara organize components, utils, services yang clean dan scalable...
+                                </p>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs">#best-practices</span>
+                                    <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs">#architecture</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-6 text-sm text-gray-500">
+                                        <span><i class="fas fa-user mr-1"></i> Emma Wilson</span>
+                                        <span><i class="fas fa-clock mr-1"></i> 1 hari lalu</span>
+                                        <span><i class="fas fa-comment mr-1"></i> 24 replies</span>
+                                        <span><i class="fas fa-eye mr-1"></i> 456 views</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button class="text-gray-500 hover:text-indigo-600">
+                                            <i class="fas fa-thumbs-up"></i> 34
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Discussion 4 - With Code -->
+                    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-300 cursor-pointer">
+                        <div class="flex items-start gap-4">
+                            <img src="https://via.placeholder.com/48" alt="User" class="w-12 h-12 rounded-full">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <h3 class="text-lg font-semibold text-gray-900 hover:text-indigo-600">Error: Cannot read property 'map' of undefined</h3>
+                                    <span class="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs font-medium">
+                                        <i class="fas fa-check mr-1"></i>Solved
+                                    </span>
+                                </div>
+                                <p class="text-gray-700 mb-2">
+                                    Dapat error ini saat render list, padahal data sudah di fetch. Code saya:
+                                </p>
+                                <div class="bg-gray-100 p-3 rounded-lg mb-3 font-mono text-sm">
+                                    {items.map(item => &lt;div key={item.id}&gt;{item.name}&lt;/div&gt;)}
+                                </div>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs">#error</span>
+                                    <span class="bg-gray-100 text-gray-600 px-2 py-1 rounded-full text-xs">#debugging</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-6 text-sm text-gray-500">
+                                        <span><i class="fas fa-user mr-1"></i> David Lee</span>
+                                        <span><i class="fas fa-clock mr-1"></i> 3 hari lalu</span>
+                                        <span><i class="fas fa-comment mr-1"></i> 5 replies</span>
+                                        <span><i class="fas fa-eye mr-1"></i> 234 views</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button class="text-gray-500 hover:text-indigo-600">
+                                            <i class="fas fa-thumbs-up"></i> 15
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center mt-8">
+                    <nav class="flex space-x-2">
+                        <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-500 hover:bg-gray-50">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="px-3 py-2 bg-indigo-600 text-white rounded-lg">1</button>
+                        <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">2</button>
+                        <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">3</button>
+                        <span class="px-3 py-2 text-gray-500">...</span>
+                        <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">8</button>
+                        <button class="px-3 py-2 border border-gray-300 rounded-lg text-gray-500 hover:bg-gray-50">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Discussion Modal -->
+    <div id="newDiscussionModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg shadow-xl p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">Buat Diskusi Baru</h2>
+                <button onclick="closeNewDiscussion()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Judul Diskusi</label>
+                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="Tulis judul yang jelas dan deskriptif">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Kategori</label>
+                    <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        <option>General</option>
+                        <option>Help</option>
+                        <option>Homework</option>
+                        <option>Resources</option>
+                    </select>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Deskripsi</label>
+                    <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent h-32 resize-none" placeholder="Jelaskan pertanyaan atau topik diskusi Anda..."></textarea>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Tags (pisahkan dengan koma)</label>
+                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" placeholder="react, hooks, useState">
+                </div>
+                
+                <div class="flex gap-3">
+                    <button type="submit" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition duration-200">
+                        Post Diskusi
+                    </button>
+                    <button type="button" onclick="closeNewDiscussion()" class="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 transition duration-200">
+                        Batal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Discussion Detail Modal -->
+    <div id="discussionModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <!-- Discussion Header -->
+            <div class="sticky top-0 bg-white border-b px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-gray-900">Bagaimana cara handle async data di useEffect?</h2>
+                    <button onclick="closeDiscussion()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Discussion Content -->
+            <div class="p-6">
+                <!-- Original Post -->
+                <div class="mb-8">
+                    <div class="flex items-start gap-4">
+                        <img src="https://via.placeholder.com/48" alt="User" class="w-12 h-12 rounded-full">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="font-medium text-gray-900">Sarah Johnson</span>
+                                <span class="text-gray-500 text-sm">• 2 jam lalu</span>
+                                <span class="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs font-medium ml-auto">
+                                    <i class="fas fa-check mr-1"></i>Terjawab
+                                </span>
+                            </div>
+                            <div class="text-gray-700 mb-4">
+                                <p class="mb-3">Saya kesulitan memahami bagaimana cara yang benar untuk fetch data dari API di dalam useEffect. Saya sudah coba beberapa cara tapi selalu dapat warning.</p>
+                                <p class="mb-3">Code yang saya gunakan sekarang:</p>
+                                <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto mb-3">
+useEffect(async () => {
+  const data = await fetchData();
+  setData(data);
+}, []);</pre>
+                                <p>Tapi dapat warning: "Effect callbacks are synchronous to prevent race conditions."</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <button class="text-gray-500 hover:text-indigo-600 flex items-center gap-1">
+                                    <i class="fas fa-thumbs-up"></i> <span>12</span>
+                                </button>
+                                <button class="text-gray-500 hover:text-indigo-600">
+                                    <i class="fas fa-reply"></i> Reply
+                                </button>
+                                <button class="text-gray-500 hover:text-indigo-600">
+                                    <i class="fas fa-bookmark"></i> Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Replies -->
+                <div class="space-y-6">
+                    <!-- Reply 1 - Accepted Answer -->
+                    <div class="border-l-4 border-green-500 pl-4">
+                        <div class="flex items-start gap-4">
+                            <img src="https://via.placeholder.com/48" alt="User" class="w-12 h-12 rounded-full">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="font-medium text-gray-900">John Doe</span>
+                                    <span class="bg-purple-100 text-purple-600 px-2 py-1 rounded-full text-xs font-medium">Instructor</span>
+                                    <span class="text-gray-500 text-sm">• 1 jam lalu</span>
+                                    <span class="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs font-medium ml-auto">
+                                        <i class="fas fa-check-circle mr-1"></i>Accepted Answer
+                                    </span>
+                                </div>
+                                <div class="text-gray-700 mb-4">
+                                    <p class="mb-3">Good question! useEffect tidak bisa menerima async function secara langsung. Ada beberapa cara untuk handle async data:</p>
+                                    <p class="mb-2"><strong>1. Menggunakan async function di dalam useEffect:</strong></p>
+                                    <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto mb-3">
+useEffect(() => {
+  const loadData = async () => {
+    try {
+      const data = await fetchData();
+      setData(data);
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  };
+  
+  loadData();
+}, []);</pre>
+                                    <p class="mb-2"><strong>2. Menggunakan .then():</strong></p>
+                                    <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto mb-3">
+useEffect(() => {
+  fetchData()
+    .then(data => setData(data))
+    .catch(error => console.error('Error:', error));
+}, []);</pre>
+                                    <p>Jangan lupa untuk handle cleanup jika component unmount sebelum data selesai di-fetch!</p>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <button class="text-indigo-600 flex items-center gap-1">
+                                        <i class="fas fa-thumbs-up"></i> <span>28</span>
+                                    </button>
+                                    <button class="text-gray-500 hover:text-indigo-600">
+                                        <i class="fas fa-reply"></i> Reply
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reply 2 -->
+                    <div class="flex items-start gap-4">
+                        <img src="https://via.placeholder.com/48" alt="User" class="w-12 h-12 rounded-full">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="font-medium text-gray-900">Mike Chen</span>
+                                <span class="text-gray-500 text-sm">• 45 menit lalu</span>
+                            </div>
+                            <div class="text-gray-700 mb-4">
+                                <p>Tambahan dari pak @JohnDoe, jangan lupa implement cleanup function untuk cancel fetch jika component unmount:</p>
+                                <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto">
+useEffect(() => {
+  let isCancelled = false;
+  
+  const loadData = async () => {
+    const data = await fetchData();
+    if (!isCancelled) {
+      setData(data);
+    }
+  };
+  
+  loadData();
+  
+  return () => {
+    isCancelled = true;
+  };
+}, []);</pre>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <button class="text-gray-500 hover:text-indigo-600 flex items-center gap-1">
+                                    <i class="fas fa-thumbs-up"></i> <span>8</span>
+                                </button>
+                                <button class="text-gray-500 hover:text-indigo-600">
+                                    <i class="fas fa-reply"></i> Reply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nested Reply -->
+                    <div class="nested-reply">
+                        <div class="flex items-start gap-4">
+                            <img src="https://via.placeholder.com/40" alt="User" class="w-10 h-10 rounded-full">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="font-medium text-gray-900">Sarah Johnson</span>
+                                    <span class="text-gray-500 text-sm">• 30 menit lalu</span>
+                                </div>
+                                <div class="text-gray-700 mb-4">
+                                    <p>@MikeChen Thanks! Ini yang saya cari. Ternyata perlu handle cleanup ya biar tidak memory leak.</p>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <button class="text-gray-500 hover:text-indigo-600 flex items-center gap-1">
+                                        <i class="fas fa-thumbs-up"></i> <span>2</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reply Form -->
+                <div class="mt-8 pt-6 border-t">
+                    <h3 class="font-medium text-gray-900 mb-4">Tambah Balasan</h3>
+                    <div class="flex items-start gap-4">
+                        <img src="https://via.placeholder.com/40" alt="Your Avatar" class="w-10 h-10 rounded-full">
+                        <div class="flex-1">
+                            <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none" rows="3" placeholder="Tulis balasan Anda..."></textarea>
+                            <div class="flex gap-3 mt-3">
+                                <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition duration-200">
+                                    Post Reply
+                                </button>
+                                <button class="text-gray-600 hover:text-gray-900">
+                                    <i class="fas fa-paperclip mr-1"></i> Attach
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openNewDiscussion() {
+            document.getElementById('newDiscussionModal').classList.remove('hidden');
+        }
+
+        function closeNewDiscussion() {
+            document.getElementById('newDiscussionModal').classList.add('hidden');
+        }
+
+        function openDiscussion() {
+            document.getElementById('discussionModal').classList.remove('hidden');
+        }
+
+        function closeDiscussion() {
+            document.getElementById('discussionModal').classList.add('hidden');
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            const newModal = document.getElementById('newDiscussionModal');
+            const discussionModal = document.getElementById('discussionModal');
+            if (event.target == newModal) {
+                closeNewDiscussion();
+            }
+            if (event.target == discussionModal) {
+                closeDiscussion();
+            }
+        }
+    </script>
+</body>
+</html>

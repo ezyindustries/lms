@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Viewer - DIGDAYA ACADEMY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        :root {
+            --primary-purple: #8B7FD7;
+            --primary-blue: #6B8CE8;
+            --primary-teal: #4ECDC4;
+        }
+        
+        .gradient-primary {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .highlight-yellow {
+            background-color: #fef3c7;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+        
+        .highlight-green {
+            background-color: #d1fae5;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+        
+        .highlight-blue {
+            background-color: #dbeafe;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+        
+        .annotation-tooltip {
+            position: absolute;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 8px 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: none;
+            z-index: 1000;
+        }
+        
+        #pdfCanvas {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+        
+        .page-thumbnail {
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        
+        .page-thumbnail:hover {
+            border-color: var(--primary-purple);
+            transform: scale(1.05);
+        }
+        
+        .page-thumbnail.active {
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 3px rgba(139, 127, 215, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="glass-effect shadow-2xl fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-32">
+                <div class="flex items-center space-x-10">
+                    <div class="flex items-center">
+                        <a href="index.html" class="flex items-center gap-4">
+                            <img src="digdaya-logo.png" alt="DIGDAYA ACADEMY" class="h-48">
+                            <div class="h-12 w-px bg-gray-300"></div>
+                            <img src="kemenkumkm-logo.png" alt="Kementerian UMKM" class="h-8">
+                        </a>
+                    </div>
+                    
+                    <div class="hidden lg:flex items-center space-x-1">
+                        <a href="index.html" class="text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium transition-colors rounded-lg hover:bg-purple-50">Beranda</a>
+                        <a href="marketplace.html" class="text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium transition-colors rounded-lg hover:bg-purple-50">Kursus</a>
+                        <a href="#" class="gradient-text px-4 py-2 text-sm font-semibold transition-all rounded-lg bg-purple-50">My Learning</a>
+                        <a href="ai-demo.html" class="text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium transition-colors rounded-lg hover:bg-purple-50">AI Tutor</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-purple-600 p-2 rounded-lg hover:bg-purple-50 transition-all">
+                        <i class="fas fa-bell text-lg"></i>
+                    </button>
+                    <div class="flex items-center space-x-3">
+                        <img src="https://via.placeholder.com/40" alt="User" class="w-10 h-10 rounded-full">
+                        <span class="text-gray-700 font-medium">Ahmad S.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-36 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Document Header -->
+            <div class="mb-6">
+                <div class="flex items-center text-sm text-gray-600 mb-2">
+                    <a href="marketplace.html" class="hover:text-purple-600">Courses</a>
+                    <i class="fas fa-chevron-right mx-2 text-xs"></i>
+                    <a href="#" class="hover:text-purple-600">Web Development</a>
+                    <i class="fas fa-chevron-right mx-2 text-xs"></i>
+                    <span class="text-gray-900 font-medium">Course Materials</span>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">
+                    React Advanced - Module 3: State Management
+                </h1>
+                <div class="flex items-center gap-6 text-sm text-gray-600">
+                    <span><i class="fas fa-file-pdf mr-2"></i>PDF Document</span>
+                    <span><i class="fas fa-file-alt mr-2"></i>45 pages</span>
+                    <span><i class="fas fa-clock mr-2"></i>~30 min read</span>
+                    <span><i class="fas fa-language mr-2"></i>Bahasa Indonesia</span>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="bg-white rounded-xl shadow-lg p-4 mb-4">
+                <div class="flex items-center justify-between flex-wrap gap-4">
+                    <!-- Left Tools -->
+                    <div class="flex items-center gap-2">
+                        <!-- Zoom Controls -->
+                        <div class="flex items-center gap-1 bg-gray-100 rounded-lg p-1">
+                            <button onclick="zoomOut()" class="px-3 py-1 hover:bg-white rounded transition-colors">
+                                <i class="fas fa-minus text-sm"></i>
+                            </button>
+                            <span class="px-2 text-sm font-medium" id="zoomLevel">100%</span>
+                            <button onclick="zoomIn()" class="px-3 py-1 hover:bg-white rounded transition-colors">
+                                <i class="fas fa-plus text-sm"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Page Navigation -->
+                        <div class="flex items-center gap-1 bg-gray-100 rounded-lg p-1">
+                            <button onclick="previousPage()" class="px-3 py-1 hover:bg-white rounded transition-colors">
+                                <i class="fas fa-chevron-left text-sm"></i>
+                            </button>
+                            <input type="number" id="pageNum" value="1" min="1" class="w-12 text-center bg-white rounded px-1 py-1 text-sm">
+                            <span class="text-sm text-gray-600">/ <span id="totalPages">45</span></span>
+                            <button onclick="nextPage()" class="px-3 py-1 hover:bg-white rounded transition-colors">
+                                <i class="fas fa-chevron-right text-sm"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- View Mode -->
+                        <div class="flex items-center gap-1 bg-gray-100 rounded-lg p-1">
+                            <button class="px-3 py-1 bg-white rounded text-purple-600">
+                                <i class="fas fa-file text-sm"></i>
+                            </button>
+                            <button class="px-3 py-1 hover:bg-white rounded transition-colors">
+                                <i class="fas fa-book-open text-sm"></i>
+                            </button>
+                            <button class="px-3 py-1 hover:bg-white rounded transition-colors">
+                                <i class="fas fa-th text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Tools -->
+                    <div class="flex items-center gap-3">
+                        <!-- Annotation Tools -->
+                        <div class="flex items-center gap-2 border-l pl-3">
+                            <button class="text-gray-600 hover:text-purple-600 transition-colors" title="Highlight">
+                                <i class="fas fa-highlighter text-lg"></i>
+                            </button>
+                            <button class="text-gray-600 hover:text-purple-600 transition-colors" title="Add Note">
+                                <i class="fas fa-sticky-note text-lg"></i>
+                            </button>
+                            <button class="text-gray-600 hover:text-purple-600 transition-colors" title="Draw">
+                                <i class="fas fa-pen text-lg"></i>
+                            </button>
+                            <button class="text-gray-600 hover:text-purple-600 transition-colors" title="Text">
+                                <i class="fas fa-font text-lg"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Search -->
+                        <div class="relative">
+                            <input type="text" placeholder="Search in document..." class="pl-10 pr-4 py-2 border rounded-lg text-sm w-48">
+                            <i class="fas fa-search absolute left-3 top-2.5 text-gray-400"></i>
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="flex items-center gap-2 border-l pl-3">
+                            <button class="text-gray-600 hover:text-purple-600 transition-colors" title="Bookmark">
+                                <i class="fas fa-bookmark text-lg"></i>
+                            </button>
+                            <button class="text-gray-600 hover:text-purple-600 transition-colors" title="Download">
+                                <i class="fas fa-download text-lg"></i>
+                            </button>
+                            <button class="text-gray-600 hover:text-purple-600 transition-colors" title="Print">
+                                <i class="fas fa-print text-lg"></i>
+                            </button>
+                            <button class="text-gray-600 hover:text-purple-600 transition-colors" title="Share">
+                                <i class="fas fa-share text-lg"></i>
+                            </button>
+                            <button class="text-gray-600 hover:text-purple-600 transition-colors" title="Fullscreen">
+                                <i class="fas fa-expand text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- Sidebar - Thumbnails & Bookmarks -->
+                <div class="lg:col-span-1">
+                    <!-- Tabs -->
+                    <div class="bg-white rounded-xl shadow-lg">
+                        <div class="border-b">
+                            <div class="flex">
+                                <button class="flex-1 py-3 px-4 text-sm font-medium text-purple-600 border-b-2 border-purple-600">
+                                    Pages
+                                </button>
+                                <button class="flex-1 py-3 px-4 text-sm font-medium text-gray-600 hover:text-purple-600">
+                                    Bookmarks
+                                </button>
+                                <button class="flex-1 py-3 px-4 text-sm font-medium text-gray-600 hover:text-purple-600">
+                                    Notes
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Page Thumbnails -->
+                        <div class="p-4 max-h-[600px] overflow-y-auto">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="page-thumbnail active">
+                                    <div class="bg-gray-100 rounded-lg p-2">
+                                        <div class="bg-white rounded aspect-[8.5/11] mb-2 flex items-center justify-center text-gray-400">
+                                            <i class="fas fa-file-alt text-3xl"></i>
+                                        </div>
+                                        <p class="text-xs text-center font-medium">Page 1</p>
+                                    </div>
+                                </div>
+                                <div class="page-thumbnail">
+                                    <div class="bg-gray-100 rounded-lg p-2">
+                                        <div class="bg-white rounded aspect-[8.5/11] mb-2 flex items-center justify-center text-gray-400">
+                                            <i class="fas fa-file-alt text-3xl"></i>
+                                        </div>
+                                        <p class="text-xs text-center font-medium">Page 2</p>
+                                    </div>
+                                </div>
+                                <div class="page-thumbnail">
+                                    <div class="bg-gray-100 rounded-lg p-2">
+                                        <div class="bg-white rounded aspect-[8.5/11] mb-2 flex items-center justify-center text-gray-400">
+                                            <i class="fas fa-file-alt text-3xl"></i>
+                                        </div>
+                                        <p class="text-xs text-center font-medium">Page 3</p>
+                                    </div>
+                                </div>
+                                <div class="page-thumbnail">
+                                    <div class="bg-gray-100 rounded-lg p-2">
+                                        <div class="bg-white rounded aspect-[8.5/11] mb-2 flex items-center justify-center text-gray-400">
+                                            <i class="fas fa-file-alt text-3xl"></i>
+                                        </div>
+                                        <p class="text-xs text-center font-medium">Page 4</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Reading Progress -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 mt-4">
+                        <h3 class="font-semibold text-gray-900 mb-3">Reading Progress</h3>
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-600">Document completion</span>
+                                <span class="font-semibold text-purple-600">67%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="gradient-primary h-2 rounded-full" style="width: 67%"></div>
+                            </div>
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <p>30 of 45 pages read</p>
+                            <p>Estimated time remaining: 10 min</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Document Viewer -->
+                <div class="lg:col-span-3">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <!-- PDF Canvas or Article Content -->
+                        <div id="documentContainer" class="min-h-[800px]">
+                            <!-- For PDF -->
+                            <canvas id="pdfCanvas" class="mx-auto hidden"></canvas>
+                            
+                            <!-- For Article/Text Content -->
+                            <article id="articleContent" class="prose prose-lg max-w-none">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-4">Chapter 3: Advanced State Management with Redux</h2>
+                                
+                                <p class="text-gray-700 leading-relaxed mb-4">
+                                    State management adalah salah satu aspek terpenting dalam pengembangan aplikasi React skala besar. 
+                                    Dalam chapter ini, kita akan mempelajari bagaimana Redux membantu mengelola state aplikasi dengan 
+                                    lebih efisien dan terstruktur.
+                                </p>
+                                
+                                <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">3.1 Introduction to Redux</h3>
+                                
+                                <p class="text-gray-700 leading-relaxed mb-4">
+                                    Redux adalah <span class="highlight-yellow">predictable state container</span> untuk aplikasi JavaScript. 
+                                    Redux membantu Anda menulis aplikasi yang berperilaku konsisten, berjalan di lingkungan yang berbeda 
+                                    (client, server, dan native), dan mudah untuk ditest.
+                                </p>
+                                
+                                <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                                    <h4 class="font-semibold text-gray-900 mb-2">Core Principles:</h4>
+                                    <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                                        <li><strong>Single Source of Truth:</strong> State dari seluruh aplikasi disimpan dalam satu object tree di dalam single store.</li>
+                                        <li><strong>State is Read-Only:</strong> Satu-satunya cara untuk mengubah state adalah dengan mengirimkan action.</li>
+                                        <li><strong>Changes are Made with Pure Functions:</strong> Untuk menentukan bagaimana state tree ditransformasi oleh actions, Anda menulis pure reducers.</li>
+                                    </ol>
+                                </div>
+                                
+                                <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">3.2 Setting Up Redux</h3>
+                                
+                                <p class="text-gray-700 leading-relaxed mb-4">
+                                    Mari kita mulai dengan menginstall Redux dan React-Redux:
+                                </p>
+                                
+                                <pre class="bg-gray-900 text-white rounded-lg p-4 mb-4 overflow-x-auto">
+<code>npm install redux react-redux
+# atau
+yarn add redux react-redux
+
+# Untuk development tools
+npm install --save-dev redux-devtools-extension</code>
+                                </pre>
+                                
+                                <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">3.3 Creating Your First Store</h3>
+                                
+                                <p class="text-gray-700 leading-relaxed mb-4">
+                                    Store adalah object yang menyimpan state tree aplikasi. Hanya boleh ada satu store dalam aplikasi Redux.
+                                </p>
+                                
+                                <pre class="bg-gray-900 text-white rounded-lg p-4 mb-4 overflow-x-auto">
+<code>// store.js
+import { createStore } from 'redux';
+import rootReducer from './reducers';
+
+const store = createStore(
+  rootReducer,
+  window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__()
+);
+
+export default store;</code>
+                                </pre>
+                                
+                                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-4">
+                                    <p class="text-blue-700">
+                                        <strong>💡 Pro Tip:</strong> Gunakan Redux DevTools Extension untuk debugging yang lebih mudah. 
+                                        Extension ini memungkinkan Anda untuk melihat state changes, time-travel debugging, dan banyak lagi.
+                                    </p>
+                                </div>
+                                
+                                <h3 class="text-xl font-semibold text-gray-900 mt-6 mb-3">3.4 Actions and Action Creators</h3>
+                                
+                                <p class="text-gray-700 leading-relaxed mb-4">
+                                    Actions adalah payloads of information yang mengirim data dari aplikasi ke store. 
+                                    Mereka adalah satu-satunya sumber informasi untuk store.
+                                </p>
+                                
+                                <pre class="bg-gray-900 text-white rounded-lg p-4 mb-4 overflow-x-auto">
+<code>// actions/types.js
+export const ADD_TODO = 'ADD_TODO';
+export const TOGGLE_TODO = 'TOGGLE_TODO';
+export const SET_VISIBILITY_FILTER = 'SET_VISIBILITY_FILTER';
+
+// actions/index.js
+import { ADD_TODO, TOGGLE_TODO } from './types';
+
+export const addTodo = (text) => ({
+  type: ADD_TODO,
+  payload: {
+    id: Date.now(),
+    text,
+    completed: false
+  }
+});
+
+export const toggleTodo = (id) => ({
+  type: TOGGLE_TODO,
+  payload: { id }
+});</code>
+                                </pre>
+                                
+                                <div class="mt-8 p-4 bg-purple-50 rounded-lg">
+                                    <h4 class="font-semibold text-purple-900 mb-2">📝 Latihan:</h4>
+                                    <p class="text-purple-700 mb-3">
+                                        Coba buat action creator untuk menghapus todo item. Pikirkan structure payload yang diperlukan.
+                                    </p>
+                                    <button class="gradient-primary text-white px-4 py-2 rounded-lg">
+                                        Lihat Solusi
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+                        
+                        <!-- Annotation Tooltip -->
+                        <div class="annotation-tooltip">
+                            <p class="text-sm text-gray-700">This is an important concept to remember!</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Footer -->
+                    <div class="flex justify-between items-center mt-6">
+                        <button class="flex items-center gap-2 text-gray-600 hover:text-purple-600 transition-colors">
+                            <i class="fas fa-chevron-left"></i>
+                            <span>Previous: Chapter 2</span>
+                        </button>
+                        <div class="flex gap-2">
+                            <button class="w-10 h-10 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors">1</button>
+                            <button class="w-10 h-10 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors">2</button>
+                            <button class="w-10 h-10 rounded-lg bg-purple-600 text-white">3</button>
+                            <button class="w-10 h-10 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors">4</button>
+                            <button class="w-10 h-10 rounded-lg bg-gray-200 hover:bg-gray-300 transition-colors">5</button>
+                        </div>
+                        <button class="flex items-center gap-2 text-gray-600 hover:text-purple-600 transition-colors">
+                            <span>Next: Chapter 4</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes Panel (Floating) -->
+    <div id="notesPanel" class="fixed right-4 top-40 w-80 bg-white rounded-xl shadow-2xl p-4 hidden z-40">
+        <div class="flex justify-between items-center mb-3">
+            <h3 class="font-semibold text-gray-900">Your Notes</h3>
+            <button onclick="toggleNotesPanel()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="space-y-3 max-h-96 overflow-y-auto">
+            <div class="bg-yellow-50 p-3 rounded-lg">
+                <p class="text-sm text-gray-700 mb-1">Page 15 - Redux Principles</p>
+                <p class="text-xs text-gray-600">Remember to review pure functions concept</p>
+            </div>
+            <div class="bg-blue-50 p-3 rounded-lg">
+                <p class="text-sm text-gray-700 mb-1">Page 23 - Action Creators</p>
+                <p class="text-xs text-gray-600">Check the naming conventions for actions</p>
+            </div>
+        </div>
+        <div class="mt-3">
+            <textarea class="w-full p-2 border rounded-lg text-sm" rows="3" placeholder="Add a note..."></textarea>
+            <button class="gradient-primary text-white px-3 py-1 rounded-lg text-sm mt-2">
+                Add Note
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // PDF.js configuration
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        
+        let pdfDoc = null;
+        let pageNum = 1;
+        let pageRendering = false;
+        let pageNumPending = null;
+        let scale = 1.0;
+        
+        // Zoom functions
+        function zoomIn() {
+            scale = Math.min(scale + 0.25, 3.0);
+            document.getElementById('zoomLevel').textContent = Math.round(scale * 100) + '%';
+            // Re-render current page with new scale
+        }
+        
+        function zoomOut() {
+            scale = Math.max(scale - 0.25, 0.5);
+            document.getElementById('zoomLevel').textContent = Math.round(scale * 100) + '%';
+            // Re-render current page with new scale
+        }
+        
+        // Page navigation
+        function previousPage() {
+            if (pageNum <= 1) return;
+            pageNum--;
+            document.getElementById('pageNum').value = pageNum;
+            // Render previous page
+        }
+        
+        function nextPage() {
+            if (pageNum >= 45) return; // Total pages
+            pageNum++;
+            document.getElementById('pageNum').value = pageNum;
+            // Render next page
+        }
+        
+        // Toggle notes panel
+        function toggleNotesPanel() {
+            const panel = document.getElementById('notesPanel');
+            panel.classList.toggle('hidden');
+        }
+        
+        // Highlight text
+        function highlightText() {
+            const selection = window.getSelection();
+            if (selection.toString()) {
+                const range = selection.getRangeAt(0);
+                const span = document.createElement('span');
+                span.className = 'highlight-yellow';
+                range.surroundContents(span);
+                selection.removeAllRanges();
+            }
+        }
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                previousPage();
+            } else if (e.key === 'ArrowRight') {
+                nextPage();
+            } else if (e.key === '+' || e.key === '=') {
+                zoomIn();
+            } else if (e.key === '-') {
+                zoomOut();
+            } else if (e.key === 'n' && e.ctrlKey) {
+                toggleNotesPanel();
+            }
+        });
+        
+        // Save reading progress
+        function saveProgress() {
+            const progress = (pageNum / 45) * 100;
+            console.log('Saving reading progress:', progress + '%');
+            // Send to backend
+        }
+        
+        // Auto-save progress every 30 seconds
+        setInterval(saveProgress, 30000);
+    </script>
+</body>
+</html>

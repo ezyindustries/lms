@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Instruktur - OmniLearn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="index.html" class="text-2xl font-bold text-indigo-600">OmniLearn</a>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="#" class="text-gray-900 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Dashboard</a>
+                        <a href="#" class="text-gray-500 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Kursus Saya</a>
+                        <a href="#" class="text-gray-500 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Siswa</a>
+                        <a href="#" class="text-gray-500 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Pendapatan</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <img src="https://via.placeholder.com/32" alt="Profile" class="w-8 h-8 rounded-full">
+                        <span class="text-gray-700 font-medium">John Doe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Dashboard Instruktur</h1>
+            <p class="text-gray-600 mt-2">Kelola kursus dan pantau performa pembelajaran Anda</p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Total Siswa</p>
+                        <p class="text-3xl font-bold text-gray-900">2,341</p>
+                        <p class="text-green-600 text-sm">+12% dari bulan lalu</p>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-full">
+                        <i class="fas fa-users text-blue-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Pendapatan Bulan Ini</p>
+                        <p class="text-3xl font-bold text-gray-900">Rp 45,2jt</p>
+                        <p class="text-green-600 text-sm">+8% dari bulan lalu</p>
+                    </div>
+                    <div class="bg-green-100 p-3 rounded-full">
+                        <i class="fas fa-dollar-sign text-green-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Kursus Aktif</p>
+                        <p class="text-3xl font-bold text-gray-900">12</p>
+                        <p class="text-blue-600 text-sm">3 kursus baru</p>
+                    </div>
+                    <div class="bg-purple-100 p-3 rounded-full">
+                        <i class="fas fa-play-circle text-purple-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm">Rating Rata-rata</p>
+                        <p class="text-3xl font-bold text-gray-900">4.8</p>
+                        <div class="flex text-yellow-400 mt-1">
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                            <i class="fas fa-star text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="bg-yellow-100 p-3 rounded-full">
+                        <i class="fas fa-star text-yellow-600 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Charts -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Revenue Chart -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900">Pendapatan Bulanan</h3>
+                        <select class="border border-gray-300 rounded-lg px-3 py-1 text-sm">
+                            <option>6 Bulan Terakhir</option>
+                            <option>12 Bulan Terakhir</option>
+                            <option>Tahun Ini</option>
+                        </select>
+                    </div>
+                    <canvas id="revenueChart" height="100"></canvas>
+                </div>
+
+                <!-- Course Performance -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Performa Kursus Terbaik</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-200">
+                                    <th class="text-left py-3 text-gray-600 font-medium">Kursus</th>
+                                    <th class="text-left py-3 text-gray-600 font-medium">Siswa</th>
+                                    <th class="text-left py-3 text-gray-600 font-medium">Rating</th>
+                                    <th class="text-left py-3 text-gray-600 font-medium">Pendapatan</th>
+                                    <th class="text-left py-3 text-gray-600 font-medium">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-100">
+                                    <td class="py-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                                <i class="fab fa-react text-purple-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-gray-900">Complete React Development</p>
+                                                <p class="text-sm text-gray-500">Programming</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 text-gray-700">834</td>
+                                    <td class="py-3">
+                                        <div class="flex items-center gap-1">
+                                            <span class="text-gray-900 font-medium">4.9</span>
+                                            <div class="flex text-yellow-400">
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 text-gray-700 font-medium">Rp 12,4jt</td>
+                                    <td class="py-3">
+                                        <span class="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs font-medium">Aktif</span>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100">
+                                    <td class="py-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                                <i class="fas fa-robot text-blue-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-gray-900">AI & Machine Learning</p>
+                                                <p class="text-sm text-gray-500">Data Science</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 text-gray-700">567</td>
+                                    <td class="py-3">
+                                        <div class="flex items-center gap-1">
+                                            <span class="text-gray-900 font-medium">4.8</span>
+                                            <div class="flex text-yellow-400">
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 text-gray-700 font-medium">Rp 18,7jt</td>
+                                    <td class="py-3">
+                                        <span class="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs font-medium">Aktif</span>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-gray-100">
+                                    <td class="py-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                                <i class="fas fa-bullhorn text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-gray-900">Digital Marketing Mastery</p>
+                                                <p class="text-sm text-gray-500">Marketing</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 text-gray-700">423</td>
+                                    <td class="py-3">
+                                        <div class="flex items-center gap-1">
+                                            <span class="text-gray-900 font-medium">4.7</span>
+                                            <div class="flex text-yellow-400">
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="far fa-star text-xs"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 text-gray-700 font-medium">Rp 8,9jt</td>
+                                    <td class="py-3">
+                                        <span class="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs font-medium">Aktif</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Aksi Cepat</h3>
+                    <div class="space-y-3">
+                        <button class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition duration-200 flex items-center gap-2">
+                            <i class="fas fa-plus"></i>
+                            Buat Kursus Baru
+                        </button>
+                        <button class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition duration-200 flex items-center gap-2">
+                            <i class="fas fa-upload"></i>
+                            Upload Materi
+                        </button>
+                        <button class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition duration-200 flex items-center gap-2">
+                            <i class="fas fa-bullhorn"></i>
+                            Buat Pengumuman
+                        </button>
+                        <button class="w-full bg-yellow-600 text-white py-2 px-4 rounded-lg hover:bg-yellow-700 transition duration-200 flex items-center gap-2">
+                            <i class="fas fa-question-circle"></i>
+                            Buat Quiz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Aktivitas Terbaru</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-user-plus text-green-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-800">15 siswa baru mendaftar di React Course</p>
+                                <p class="text-xs text-gray-500">2 jam yang lalu</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-star text-blue-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-800">Review baru (5⭐) dari Maria Silva</p>
+                                <p class="text-xs text-gray-500">4 jam yang lalu</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-comment text-yellow-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-800">8 pertanyaan baru di forum diskusi</p>
+                                <p class="text-xs text-gray-500">6 jam yang lalu</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-graduation-cap text-purple-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-800">23 siswa menyelesaikan AI Course</p>
+                                <p class="text-xs text-gray-500">1 hari yang lalu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Engagement -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Engagement Siswa</h3>
+                    <canvas id="engagementChart" height="150"></canvas>
+                    <div class="mt-4 space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Video Completion Rate</span>
+                            <span class="text-gray-900 font-medium">87%</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Quiz Average Score</span>
+                            <span class="text-gray-900 font-medium">84%</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Discussion Participation</span>
+                            <span class="text-gray-900 font-medium">72%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Students -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Siswa Terbaik</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <img src="https://via.placeholder.com/32" alt="Student" class="w-8 h-8 rounded-full">
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">Sarah Johnson</p>
+                                <p class="text-xs text-gray-500">React Course • 98% Progress</p>
+                            </div>
+                            <div class="text-yellow-400">
+                                <i class="fas fa-trophy text-sm"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <img src="https://via.placeholder.com/32" alt="Student" class="w-8 h-8 rounded-full">
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">Mike Chen</p>
+                                <p class="text-xs text-gray-500">AI Course • 95% Progress</p>
+                            </div>
+                            <div class="text-gray-400">
+                                <i class="fas fa-medal text-sm"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <img src="https://via.placeholder.com/32" alt="Student" class="w-8 h-8 rounded-full">
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">Emma Wilson</p>
+                                <p class="text-xs text-gray-500">Marketing Course • 92% Progress</p>
+                            </div>
+                            <div class="text-orange-400">
+                                <i class="fas fa-medal text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Revenue Chart
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Pendapatan (juta Rp)',
+                    data: [28, 32, 35, 38, 42, 45],
+                    borderColor: '#4F46E5',
+                    backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Engagement Chart
+        const engagementCtx = document.getElementById('engagementChart').getContext('2d');
+        new Chart(engagementCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'In Progress', 'Not Started'],
+                datasets: [{
+                    data: [68, 24, 8],
+                    backgroundColor: ['#10B981', '#F59E0B', '#EF4444'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true
+                        }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+    </script>
+</body>
+</html>

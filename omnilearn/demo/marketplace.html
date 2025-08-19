@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace Kursus - DIGDAYA ACADEMY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        :root {
+            --primary-purple: #8B7FD7;
+            --primary-blue: #6B8CE8;
+            --primary-teal: #4ECDC4;
+            --accent-coral: #FF8A9A;
+            --accent-peach: #FFB199;
+            --accent-lavender: #C5A8FF;
+            --soft-mint: #A8E6CF;
+            --soft-rose: #FFB6C1;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .gradient-primary {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+        }
+        
+        .gradient-accent {
+            background: linear-gradient(135deg, var(--accent-coral) 0%, var(--accent-peach) 100%);
+        }
+        
+        .gradient-teal {
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--soft-mint) 100%);
+        }
+        
+        .gradient-lavender {
+            background: linear-gradient(135deg, var(--accent-lavender) 0%, var(--soft-rose) 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .premium-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(1deg); }
+            66% { transform: translateY(-5px) rotate(-1deg); }
+        }
+        
+        .float-animation { animation: float 8s ease-in-out infinite; }
+        
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 127, 215, 0.15);
+        }
+    </style>
+</head>
+<body class="premium-bg min-h-screen">
+    <!-- Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-20 -right-20 w-96 h-96 bg-purple-100 rounded-full filter blur-3xl opacity-30 float-animation"></div>
+        <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-100 rounded-full filter blur-3xl opacity-20 float-animation" style="animation-delay: 3s;"></div>
+        <div class="absolute top-1/2 left-1/3 w-64 h-64 bg-pink-100 rounded-full filter blur-3xl opacity-15 float-animation" style="animation-delay: 6s;"></div>
+    </div>
+    <!-- Navigation -->
+    <nav class="glass-effect shadow-2xl relative z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-32">
+                <!-- Logo Section -->
+                <div class="flex items-center space-x-10">
+                    <div class="flex items-center">
+                        <a href="index.html" class="flex items-center gap-4">
+                            <img src="digdaya-logo.png" alt="DIGDAYA ACADEMY" class="h-48">
+                            <div class="h-12 w-px bg-gray-300"></div>
+                            <img src="kemenkumkm-logo.png" alt="Kementerian UMKM" class="h-8">
+                        </a>
+                    </div>
+                    
+                    <!-- Navigation Menu -->
+                    <div class="hidden lg:flex items-center space-x-1">
+                        <a href="index.html" class="text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium transition-colors rounded-lg hover:bg-purple-50">Beranda</a>
+                        <a href="#" class="gradient-text px-4 py-2 text-sm font-semibold transition-all rounded-lg bg-purple-50">Kursus</a>
+                        <a href="ai-demo.html" class="text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium transition-colors rounded-lg hover:bg-purple-50">AI Tutor</a>
+                    </div>
+                </div>
+                
+                <!-- Right Section -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search Bar -->
+                    <div class="relative hidden md:block">
+                        <input type="text" placeholder="Cari kursus..." class="w-56 px-4 py-2.5 pl-10 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-400 focus:border-purple-400 transition-all bg-white">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400 text-sm"></i>
+                    </div>
+                    
+                    <!-- Auth Buttons -->
+                    <a href="login.html" class="text-gray-700 hover:text-purple-600 px-5 py-2.5 font-medium transition-colors">
+                        Masuk
+                    </a>
+                    <a href="#" class="gradient-primary text-white px-6 py-2.5 rounded-xl font-medium hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                        Daftar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Quick Access Section -->
+    <section class="pt-36 pb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Access - Learning Features</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                    <a href="video-learning.html" class="flex flex-col items-center p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors group">
+                        <i class="fas fa-play-circle text-3xl text-purple-600 mb-2 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm font-medium text-gray-800">Video Learning</span>
+                    </a>
+                    <a href="document-viewer.html" class="flex flex-col items-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors group">
+                        <i class="fas fa-file-pdf text-3xl text-blue-600 mb-2 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm font-medium text-gray-800">Documents</span>
+                    </a>
+                    <a href="live-session.html" class="flex flex-col items-center p-4 bg-red-50 rounded-lg hover:bg-red-100 transition-colors group">
+                        <i class="fas fa-video text-3xl text-red-600 mb-2 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm font-medium text-gray-800">Live Sessions</span>
+                    </a>
+                    <a href="assessment-center.html" class="flex flex-col items-center p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors group">
+                        <i class="fas fa-clipboard-check text-3xl text-green-600 mb-2 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm font-medium text-gray-800">Assessments</span>
+                    </a>
+                    <a href="learning-dashboard.html" class="flex flex-col items-center p-4 bg-orange-50 rounded-lg hover:bg-orange-100 transition-colors group">
+                        <i class="fas fa-chart-line text-3xl text-orange-600 mb-2 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-sm font-medium text-gray-800">My Dashboard</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="gradient-primary py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">Business Excellence Academy</h1>
+            <p class="text-xl text-white text-opacity-90 mb-10 max-w-3xl mx-auto font-light leading-relaxed">
+                Tingkatkan kemampuan bisnis Anda dengan kursus dari praktisi dan pengusaha sukses Indonesia
+            </p>
+            <div class="max-w-2xl mx-auto relative">
+                <input type="text" placeholder="Cari kursus bisnis: marketing, finance, startup..." class="w-full px-8 py-5 pl-16 text-lg rounded-2xl border-0 focus:ring-4 focus:ring-white focus:ring-opacity-30 bg-white bg-opacity-95 backdrop-blur-sm">
+                <i class="fas fa-sparkles absolute left-6 top-6 text-purple-400"></i>
+                <button class="absolute right-3 top-3 gradient-teal text-white px-8 py-3 rounded-xl hover:shadow-lg transition-all duration-300 font-semibold">
+                    <i class="fas fa-search mr-2"></i>Explore
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters and Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar Filters -->
+            <div class="lg:w-1/4">
+                <div class="glass-effect rounded-2xl shadow-xl p-8 border border-white border-opacity-20">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Kategori Program</h3>
+                    
+                    <!-- Category Filter -->
+                    <div>
+                        <div class="flex flex-col gap-3">
+                            <button class="gradient-primary text-white py-3 px-4 rounded-xl hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02] font-semibold text-left">
+                                <i class="fas fa-graduation-cap mr-2"></i>
+                                Basic
+                                <p class="text-xs font-normal mt-1 opacity-90">Program dasar untuk pemula</p>
+                            </button>
+                            <button class="bg-gray-100 text-gray-700 py-3 px-4 rounded-xl hover:bg-gray-200 transition-all duration-300 font-semibold text-left border-2 border-gray-200">
+                                <i class="fas fa-building mr-2"></i>
+                                Corporate
+                                <p class="text-xs font-normal mt-1">Pelatihan untuk perusahaan</p>
+                            </button>
+                            <button class="bg-gray-100 text-gray-700 py-3 px-4 rounded-xl hover:bg-gray-200 transition-all duration-300 font-semibold text-left border-2 border-gray-200">
+                                <i class="fas fa-rocket mr-2"></i>
+                                Incubator
+                                <p class="text-xs font-normal mt-1">Program akselerasi startup</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="lg:w-3/4">
+                <!-- Toolbar -->
+                <div class="glass-effect rounded-2xl shadow-xl p-6 mb-8 border border-white border-opacity-20">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div class="text-gray-600">
+                            Menampilkan <span class="font-semibold">1-12</span> dari <span class="font-semibold">156</span> kursus premium
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center gap-2">
+                                <label class="text-gray-600 text-sm font-medium">Urutkan:</label>
+                                <select class="border-2 border-purple-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-purple-400 bg-white font-medium">
+                                    <option>Paling Populer</option>
+                                    <option>Rating Tertinggi</option>
+                                    <option>Harga Terendah</option>
+                                    <option>Harga Tertinggi</option>
+                                    <option>Terbaru</option>
+                                </select>
+                            </div>
+                            <div class="flex border border-gray-300 rounded-lg">
+                                <button class="px-4 py-2 gradient-primary text-white rounded-l-xl">
+                                    <i class="fas fa-th"></i>
+                                </button>
+                                <button class="px-4 py-2 bg-white text-gray-600 rounded-r-xl border-l hover:bg-gray-50">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <!-- Course Card 1 -->
+                    <div class="glass-effect rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 course-card border border-white border-opacity-20">
+                        <div class="relative">
+                            <div class="h-48 gradient-lavender"></div>
+                            <div class="absolute top-3 left-3 gradient-accent text-white px-3 py-2 rounded-full text-xs font-bold shadow-lg">
+                                Bestseller
+                            </div>
+                            <div class="absolute bottom-3 right-3 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-xs">
+                                12h 30m
+                            </div>
+                            <button class="absolute top-3 right-3 text-white hover:text-red-400 transition duration-200">
+                                <i class="far fa-heart text-lg"></i>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://via.placeholder.com/24" alt="Instructor" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-600 font-medium">Dr. Hermawan Kartajaya</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">Digital Marketing Mastery untuk UMKM Indonesia</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">Strategi pemasaran digital lengkap untuk meningkatkan penjualan bisnis UMKM</p>
+                            <div class="flex items-center mb-3">
+                                <div class="flex text-yellow-400 mr-2">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.9 (2,341)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-xl font-bold text-purple-600">Rp 2,999,000</div>
+                                <a href="course-detail.html" class="gradient-primary text-white px-5 py-2.5 rounded-xl hover:shadow-lg transition-all duration-300 text-sm font-semibold transform hover:scale-105 inline-block text-center">
+                                    Lihat Detail
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 2 -->
+                    <div class="glass-effect rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 course-card border border-white border-opacity-20">
+                        <div class="relative">
+                            <div class="h-48 gradient-teal"></div>
+                            <div class="absolute top-3 left-3 bg-emerald-500 text-white px-3 py-2 rounded-full text-xs font-bold shadow-lg">
+                                New
+                            </div>
+                            <div class="absolute bottom-3 right-3 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-xs">
+                                8h 45m
+                            </div>
+                            <button class="absolute top-3 right-3 text-white hover:text-red-400 transition duration-200">
+                                <i class="far fa-heart text-lg"></i>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://via.placeholder.com/24" alt="Instructor" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-600 font-medium">Rhenald Kasali, Ph.D</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">Financial Management & Investment untuk Pemula</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">Kelola keuangan bisnis dan investasi dengan strategi yang tepat untuk Indonesia</p>
+                            <div class="flex items-center mb-3">
+                                <div class="flex text-yellow-400 mr-2">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.8 (1,856)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-xl font-bold text-teal-600">Rp 4,999,000</div>
+                                <a href="course-detail.html" class="gradient-teal text-white px-5 py-2.5 rounded-xl hover:shadow-lg transition-all duration-300 text-sm font-semibold transform hover:scale-105 inline-block text-center">
+                                    Lihat Detail
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 3 -->
+                    <div class="glass-effect rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 course-card border border-white border-opacity-20">
+                        <div class="relative">
+                            <div class="h-48 gradient-teal"></div>
+                            <div class="absolute bottom-3 right-3 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-xs">
+                                6h 15m
+                            </div>
+                            <button class="absolute top-3 right-3 text-white hover:text-red-400 transition duration-200">
+                                <i class="far fa-heart text-lg"></i>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://via.placeholder.com/24" alt="Instructor" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-600 font-medium">Bob Sadino Academy</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">Business Plan & Startup Strategy</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">Cara membuat rencana bisnis yang menarik investor dan strategi startup yang sukses</p>
+                            <div class="flex items-center mb-3">
+                                <div class="flex text-yellow-400 mr-2">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="far fa-star text-sm"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.7 (892)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-xl font-bold text-teal-600">Rp 1,999,000</div>
+                                <a href="course-detail.html" class="gradient-teal text-white px-5 py-2.5 rounded-xl hover:shadow-lg transition-all duration-300 text-sm font-semibold transform hover:scale-105 inline-block text-center">
+                                    Lihat Detail
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 4 -->
+                    <div class="glass-effect rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 course-card border border-white border-opacity-20">
+                        <div class="relative">
+                            <div class="h-48 gradient-accent"></div>
+                            <div class="absolute top-3 left-3 bg-yellow-500 text-white px-3 py-2 rounded-full text-xs font-bold shadow-lg">
+                                Hot
+                            </div>
+                            <div class="absolute bottom-3 right-3 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-xs">
+                                10h 20m
+                            </div>
+                            <button class="absolute top-3 right-3 text-white hover:text-red-400 transition duration-200">
+                                <i class="fas fa-heart text-lg text-red-400"></i>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://via.placeholder.com/24" alt="Instructor" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-600 font-medium">William Tanuwijaya</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">E-Commerce & Online Business Management</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">Bangun dan kelola bisnis online dari nol hingga sukses di marketplace Indonesia</p>
+                            <div class="flex items-center mb-3">
+                                <div class="flex text-yellow-400 mr-2">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.9 (1,543)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-xl font-bold text-coral-600">Rp 3,499,000</div>
+                                <a href="course-detail.html" class="gradient-accent text-white px-5 py-2.5 rounded-xl hover:shadow-lg transition-all duration-300 text-sm font-semibold transform hover:scale-105 inline-block text-center">
+                                    Lihat Detail
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 5 -->
+                    <div class="glass-effect rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 course-card border border-white border-opacity-20">
+                        <div class="relative">
+                            <div class="h-48 gradient-primary"></div>
+                            <div class="absolute bottom-3 right-3 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-xs">
+                                14h 30m
+                            </div>
+                            <button class="absolute top-3 right-3 text-white hover:text-red-400 transition duration-200">
+                                <i class="far fa-heart text-lg"></i>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://via.placeholder.com/24" alt="Instructor" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-600 font-medium">Sandiaga Uno</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">Supply Chain & Operations Management</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">Optimalkan rantai pasok dan operasional bisnis untuk efisiensi maksimal</p>
+                            <div class="flex items-center mb-3">
+                                <div class="flex text-yellow-400 mr-2">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="far fa-star text-sm"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.6 (2,067)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-xl font-bold text-purple-600">Rp 3,999,000</div>
+                                <a href="course-detail.html" class="gradient-primary text-white px-5 py-2.5 rounded-xl hover:shadow-lg transition-all duration-300 text-sm font-semibold transform hover:scale-105 inline-block text-center">
+                                    Lihat Detail
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 6 -->
+                    <div class="glass-effect rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 course-card border border-white border-opacity-20">
+                        <div class="relative">
+                            <div class="h-48 gradient-lavender"></div>
+                            <div class="absolute top-3 left-3 bg-blue-500 text-white px-3 py-2 rounded-full text-xs font-bold shadow-lg">
+                                Free
+                            </div>
+                            <div class="absolute bottom-3 right-3 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-xs">
+                                4h 15m
+                            </div>
+                            <button class="absolute top-3 right-3 text-white hover:text-red-400 transition duration-200">
+                                <i class="far fa-heart text-lg"></i>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://via.placeholder.com/24" alt="Instructor" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-600 font-medium">Merry Riana</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">Leadership & Team Management</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">Kembangkan kemampuan kepemimpinan dan manajemen tim untuk kesuksesan bisnis</p>
+                            <div class="flex items-center mb-3">
+                                <div class="flex text-yellow-400 mr-2">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.8 (3,425)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-xl font-bold text-green-600">Gratis</div>
+                                <a href="video-learning.html" class="gradient-primary text-white px-5 py-2.5 rounded-xl hover:shadow-lg transition-all duration-300 text-sm font-semibold transform hover:scale-105 inline-block text-center">
+                                    Mulai Belajar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Course Card 7 - Business Strategy -->
+                    <div class="glass-effect rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 course-card border border-white border-opacity-20">
+                        <div class="relative">
+                            <div class="h-48 gradient-primary"></div>
+                            <div class="absolute top-3 left-3 bg-purple-600 text-white px-3 py-2 rounded-full text-xs font-bold shadow-lg">
+                                Advanced
+                            </div>
+                            <div class="absolute bottom-3 right-3 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-xs">
+                                18h 30m
+                            </div>
+                            <button class="absolute top-3 right-3 text-white hover:text-red-400 transition duration-200">
+                                <i class="far fa-heart text-lg"></i>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://via.placeholder.com/24" alt="Instructor" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-600 font-medium">Ciputra Business School</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">Business Strategy & Competitive Advantage</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">Strategi bisnis untuk memenangkan persaingan dan ekspansi pasar nasional</p>
+                            <div class="flex items-center mb-3">
+                                <div class="flex text-yellow-400 mr-2">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.9 (2,876)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-xl font-bold text-purple-600">Rp 4,999,000</div>
+                                <a href="course-detail.html" class="gradient-primary text-white px-5 py-2.5 rounded-xl hover:shadow-lg transition-all duration-300 text-sm font-semibold transform hover:scale-105 inline-block text-center">
+                                    Lihat Detail
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 8 - Sales & Negotiation -->
+                    <div class="glass-effect rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 course-card border border-white border-opacity-20">
+                        <div class="relative">
+                            <div class="h-48 gradient-accent"></div>
+                            <div class="absolute top-3 left-3 bg-orange-500 text-white px-3 py-2 rounded-full text-xs font-bold shadow-lg">
+                                Popular
+                            </div>
+                            <div class="absolute bottom-3 right-3 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-xs">
+                                12h 15m
+                            </div>
+                            <button class="absolute top-3 right-3 text-white hover:text-red-400 transition duration-200">
+                                <i class="fas fa-heart text-lg text-red-400"></i>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://via.placeholder.com/24" alt="Instructor" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-600 font-medium">Tung Desem Waringin</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">Sales Mastery & Negotiation Skills</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">Teknik penjualan dan negosiasi tingkat lanjut untuk closing rate maksimal</p>
+                            <div class="flex items-center mb-3">
+                                <div class="flex text-yellow-400 mr-2">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star-half-alt text-sm"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.7 (3,421)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-xl font-bold text-orange-600">Rp 2,799,000</div>
+                                <a href="course-detail.html" class="gradient-accent text-white px-5 py-2.5 rounded-xl hover:shadow-lg transition-all duration-300 text-sm font-semibold transform hover:scale-105 inline-block text-center">
+                                    Lihat Detail
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 9 - Human Resources -->
+                    <div class="glass-effect rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 course-card border border-white border-opacity-20">
+                        <div class="relative">
+                            <div class="h-48 gradient-teal"></div>
+                            <div class="absolute bottom-3 right-3 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-xs">
+                                15h 45m
+                            </div>
+                            <button class="absolute top-3 right-3 text-white hover:text-red-400 transition duration-200">
+                                <i class="far fa-heart text-lg"></i>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://via.placeholder.com/24" alt="Instructor" class="w-6 h-6 rounded-full">
+                                <span class="text-sm text-gray-600 font-medium">Andrias Harefa</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">Human Resource Management & Development</h3>
+                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">Kelola SDM perusahaan untuk produktivitas dan engagement maksimal</p>
+                            <div class="flex items-center mb-3">
+                                <div class="flex text-yellow-400 mr-2">
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="fas fa-star text-sm"></i>
+                                    <i class="far fa-star text-sm"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.5 (1,234)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-xl font-bold text-teal-600">Rp 3,499,000</div>
+                                <a href="course-detail.html" class="gradient-teal text-white px-5 py-2.5 rounded-xl hover:shadow-lg transition-all duration-300 text-sm font-semibold transform hover:scale-105 inline-block text-center">
+                                    Lihat Detail
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center mt-8">
+                    <nav class="flex space-x-2">
+                        <button class="px-4 py-3 border border-purple-200 rounded-xl text-purple-600 hover:bg-purple-50 transition-colors">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="px-4 py-3 gradient-primary text-white rounded-xl font-medium">1</button>
+                        <button class="px-4 py-3 border border-purple-200 rounded-xl text-gray-700 hover:bg-purple-50 transition-colors">2</button>
+                        <button class="px-4 py-3 border border-purple-200 rounded-xl text-gray-700 hover:bg-purple-50 transition-colors">3</button>
+                        <span class="px-3 py-2 text-gray-500">...</span>
+                        <button class="px-4 py-3 border border-purple-200 rounded-xl text-gray-700 hover:bg-purple-50 transition-colors">13</button>
+                        <button class="px-4 py-3 border border-purple-200 rounded-xl text-purple-600 hover:bg-purple-50 transition-colors">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-36 mt-32 relative z-10">
+        <div class="max-w-7xl mx-auto px-10 sm:px-12 lg:px-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-16">
+                <!-- Logo & About -->
+                <div class="col-span-1">
+                    <div class="flex items-start mb-10">
+                        <img src="digdaya-logo.png" alt="DIGDAYA ACADEMY" class="h-54 mr-8 -mt-2">
+                        <div>
+                            <h3 class="text-3xl font-bold text-white">DIGDAYA</h3>
+                            <p class="text-gray-400 text-xl">ACADEMY</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-xl mb-10 leading-relaxed">
+                        Platform pembelajaran terpadu yang menggabungkan teknologi AI dengan kurikulum berkualitas tinggi untuk menghasilkan SDM unggul Indonesia.
+                    </p>
+                    <div class="flex space-x-8">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f text-3xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-3xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram text-3xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin text-3xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-youtube text-3xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kursus -->
+                <div class="col-span-1">
+                    <h4 class="text-2xl font-semibold mb-8 text-purple-300">Kategori Kursus</h4>
+                    <ul class="space-y-4">
+                        <li><a href="marketplace.html" class="text-gray-300 hover:text-white transition-colors text-xl">Programming</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Data Science</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Digital Marketing</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">UI/UX Design</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Business</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Cybersecurity</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">AI & Machine Learning</a></li>
+                    </ul>
+                </div>
+
+                <!-- Platform -->
+                <div class="col-span-1">
+                    <h4 class="text-2xl font-semibold mb-8 text-teal-300">Platform</h4>
+                    <ul class="space-y-4">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors text-xl">Beranda</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Tentang Kami</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Cara Belajar</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Jadi Instruktur</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Program Korporat</a></li>
+                        <li><a href="ai-demo.html" class="text-gray-300 hover:text-white transition-colors text-xl">AI Tutor</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Sertifikasi</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Karir</a></li>
+                    </ul>
+                </div>
+
+                <!-- Dukungan -->
+                <div class="col-span-1">
+                    <h4 class="text-2xl font-semibold mb-8 text-pink-300">Dukungan</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Pusat Bantuan</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">FAQ</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Hubungi Kami</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors text-xl">Kebijakan Refund</a></li>
+                    </ul>
+                    
+                    <div class="mt-12">
+                        <h5 class="text-xl font-semibold mb-4 text-white">Kontak</h5>
+                        <div class="space-y-3">
+                            <p class="text-gray-300 text-lg flex items-center">
+                                <i class="fas fa-envelope mr-4 text-xl"></i>
+                                support@digdaya.academy
+                            </p>
+                            <p class="text-gray-300 text-lg flex items-center">
+                                <i class="fas fa-phone mr-4 text-xl"></i>
+                                +62 21 1234 5678
+                            </p>
+                            <p class="text-gray-300 text-lg flex items-center">
+                                <i class="fas fa-map-marker-alt mr-4 text-xl"></i>
+                                Jakarta, Indonesia
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-700 pt-16">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-center md:text-left mb-8 md:mb-0">
+                        <p class="text-gray-400 text-xl">
+                            &copy; 2024 DIGDAYA ACADEMY. Semua hak dilindungi. 
+                            <span class="text-purple-400 font-medium">Wujudkan Keunggulan Anda</span>
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-12">
+                        <div class="flex items-center space-x-4">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Indonesia.svg" alt="Indonesia" class="w-8 h-6">
+                            <span class="text-gray-300 text-xl">Bahasa Indonesia</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-shield-alt text-green-400 text-2xl"></i>
+                            <span class="text-gray-300 text-xl">SSL Secured</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

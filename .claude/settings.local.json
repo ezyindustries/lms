@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(npx create-next-app:*)",
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tailwindcss init:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npx:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm run migration:create:*)",
+      "Bash(npm run migration:generate:*)",
+      "Bash(npm run typeorm:*)",
+      "Bash(find:*)",
+      "Bash(dir)",
+      "Bash(python:*)"
+    ],
+    "deny": []
+  }
+}

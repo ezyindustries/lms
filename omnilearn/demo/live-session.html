@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Session - DIGDAYA ACADEMY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        :root {
+            --primary-purple: #8B7FD7;
+            --primary-blue: #6B8CE8;
+            --primary-teal: #4ECDC4;
+            --accent-coral: #FF8A9A;
+        }
+        
+        .gradient-primary {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+        }
+        
+        .gradient-live {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .video-container {
+            position: relative;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .video-grid {
+            display: grid;
+            gap: 8px;
+            height: 100%;
+        }
+        
+        .video-grid-1 { grid-template-columns: 1fr; }
+        .video-grid-2 { grid-template-columns: 1fr 1fr; }
+        .video-grid-3 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+        .video-grid-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+        
+        .participant-video {
+            background: #1f2937;
+            border-radius: 8px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .participant-video.speaking {
+            box-shadow: 0 0 0 3px var(--primary-teal);
+        }
+        
+        .chat-message {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        .reaction-emoji {
+            animation: float-up 2s ease-out forwards;
+            position: absolute;
+            font-size: 2rem;
+        }
+        
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900">
+    <!-- Top Bar -->
+    <div class="bg-gray-800 border-b border-gray-700 px-4 py-3">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="digdaya-logo.png" alt="DIGDAYA ACADEMY" class="h-8">
+                </a>
+                <div class="h-6 w-px bg-gray-600"></div>
+                <div class="flex items-center gap-2">
+                    <span class="gradient-live text-white text-xs px-2 py-1 rounded-full font-semibold flex items-center gap-1">
+                        <span class="w-2 h-2 bg-white rounded-full pulse-dot"></span>
+                        LIVE
+                    </span>
+                    <h1 class="text-white font-semibold">Advanced React Workshop - Live Coding Session</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 text-white text-sm">
+                <span><i class="fas fa-users mr-2"></i>248 participants</span>
+                <span><i class="fas fa-clock mr-2"></i><span id="sessionTimer">01:23:45</span></span>
+                <button class="text-red-500 hover:text-red-400 px-3 py-1 border border-red-500 rounded-lg transition-colors">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Leave
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex h-[calc(100vh-60px)]">
+        <!-- Video Section -->
+        <div class="flex-1 p-4">
+            <div class="h-full flex flex-col gap-4">
+                <!-- Main Video Area -->
+                <div class="flex-1 video-container">
+                    <div class="video-grid video-grid-1 p-2">
+                        <!-- Speaker View -->
+                        <div class="participant-video speaking">
+                            <video class="w-full h-full object-cover" autoplay muted></video>
+                            <!-- Placeholder -->
+                            <div class="text-white text-center">
+                                <i class="fas fa-user-circle text-6xl mb-2"></i>
+                                <p>Dr. Bambang Suryono</p>
+                                <p class="text-sm text-gray-400">Instructor</p>
+                            </div>
+                            
+                            <!-- Video Controls Overlay -->
+                            <div class="absolute bottom-4 left-4 flex items-center gap-2">
+                                <span class="bg-black bg-opacity-70 px-3 py-1 rounded-full text-white text-sm">
+                                    Dr. Bambang Suryono (Host)
+                                </span>
+                                <button class="bg-black bg-opacity-70 p-2 rounded-full text-white hover:bg-opacity-90">
+                                    <i class="fas fa-thumbtack text-xs"></i>
+                                </button>
+                            </div>
+                            
+                            <!-- Screen Share Indicator -->
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm flex items-center gap-2">
+                                    <i class="fas fa-desktop"></i>
+                                    Screen Sharing
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Participant Videos Strip -->
+                <div class="h-32 bg-gray-800 rounded-lg p-2">
+                    <div class="flex gap-2 h-full overflow-x-auto">
+                        <!-- Participant 1 -->
+                        <div class="participant-video min-w-[150px]">
+                            <div class="text-white text-center">
+                                <i class="fas fa-user-circle text-3xl"></i>
+                                <p class="text-xs mt-1">Ahmad S.</p>
+                            </div>
+                            <div class="absolute bottom-1 right-1 flex gap-1">
+                                <span class="bg-red-600 p-1 rounded">
+                                    <i class="fas fa-microphone-slash text-xs text-white"></i>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- Participant 2 -->
+                        <div class="participant-video min-w-[150px] speaking">
+                            <div class="text-white text-center">
+                                <i class="fas fa-user-circle text-3xl"></i>
+                                <p class="text-xs mt-1">Siti N.</p>
+                            </div>
+                            <div class="absolute bottom-1 right-1 flex gap-1">
+                                <span class="bg-green-600 p-1 rounded">
+                                    <i class="fas fa-microphone text-xs text-white"></i>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- Participant 3 -->
+                        <div class="participant-video min-w-[150px]">
+                            <div class="text-white text-center">
+                                <i class="fas fa-user-circle text-3xl"></i>
+                                <p class="text-xs mt-1">Budi P.</p>
+                            </div>
+                            <div class="absolute bottom-1 right-1 flex gap-1">
+                                <span class="bg-red-600 p-1 rounded">
+                                    <i class="fas fa-microphone-slash text-xs text-white"></i>
+                                </span>
+                                <span class="bg-red-600 p-1 rounded">
+                                    <i class="fas fa-video-slash text-xs text-white"></i>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- More participants indicator -->
+                        <div class="participant-video min-w-[150px] bg-gray-700">
+                            <div class="text-white text-center">
+                                <p class="text-2xl font-bold">+245</p>
+                                <p class="text-xs">More</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Control Bar -->
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <div class="flex justify-center items-center gap-4">
+                        <!-- Media Controls -->
+                        <button class="bg-gray-700 hover:bg-gray-600 text-white p-3 rounded-full transition-colors">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button class="bg-red-600 hover:bg-red-700 text-white p-3 rounded-full transition-colors">
+                            <i class="fas fa-video-slash"></i>
+                        </button>
+                        <button class="bg-gray-700 hover:bg-gray-600 text-white p-3 rounded-full transition-colors">
+                            <i class="fas fa-desktop"></i>
+                        </button>
+                        
+                        <div class="h-8 w-px bg-gray-600"></div>
+                        
+                        <!-- Tools -->
+                        <button class="bg-gray-700 hover:bg-gray-600 text-white p-3 rounded-full transition-colors">
+                            <i class="fas fa-hand-paper"></i>
+                        </button>
+                        <button class="bg-gray-700 hover:bg-gray-600 text-white p-3 rounded-full transition-colors relative">
+                            <i class="fas fa-smile"></i>
+                        </button>
+                        <button class="bg-gray-700 hover:bg-gray-600 text-white p-3 rounded-full transition-colors">
+                            <i class="fas fa-closed-captioning"></i>
+                        </button>
+                        <button class="bg-gray-700 hover:bg-gray-600 text-white p-3 rounded-full transition-colors">
+                            <i class="fas fa-record-vinyl"></i>
+                        </button>
+                        
+                        <div class="h-8 w-px bg-gray-600"></div>
+                        
+                        <!-- View Options -->
+                        <button class="bg-gray-700 hover:bg-gray-600 text-white p-3 rounded-full transition-colors">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="bg-gray-700 hover:bg-gray-600 text-white p-3 rounded-full transition-colors">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                        <button class="bg-gray-700 hover:bg-gray-600 text-white p-3 rounded-full transition-colors">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="w-96 bg-gray-800 border-l border-gray-700 flex flex-col">
+            <!-- Tabs -->
+            <div class="border-b border-gray-700">
+                <div class="flex">
+                    <button class="flex-1 py-3 px-4 text-white border-b-2 border-purple-500 bg-gray-900">
+                        <i class="fas fa-comments mr-2"></i>Chat
+                    </button>
+                    <button class="flex-1 py-3 px-4 text-gray-400 hover:text-white">
+                        <i class="fas fa-users mr-2"></i>People (248)
+                    </button>
+                    <button class="flex-1 py-3 px-4 text-gray-400 hover:text-white">
+                        <i class="fas fa-poll mr-2"></i>Polls
+                    </button>
+                    <button class="flex-1 py-3 px-4 text-gray-400 hover:text-white relative">
+                        <i class="fas fa-question-circle mr-2"></i>Q&A
+                        <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Chat Area -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- System Message -->
+                <div class="text-center">
+                    <span class="text-xs text-gray-500 bg-gray-700 px-3 py-1 rounded-full">
+                        Session started at 14:00 WIB
+                    </span>
+                </div>
+                
+                <!-- Chat Message -->
+                <div class="chat-message">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                            BS
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-white font-medium text-sm">Dr. Bambang Suryono</span>
+                                <span class="text-xs text-gray-500">14:05</span>
+                                <span class="bg-purple-600 text-white text-xs px-2 py-0.5 rounded">Host</span>
+                            </div>
+                            <p class="text-gray-300 text-sm">
+                                Welcome everyone! Let's start with Redux fundamentals.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- User Message -->
+                <div class="chat-message">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                            AS
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-white font-medium text-sm">Ahmad S.</span>
+                                <span class="text-xs text-gray-500">14:06</span>
+                            </div>
+                            <p class="text-gray-300 text-sm">
+                                Terima kasih pak, excited untuk session ini! 🚀
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Question -->
+                <div class="chat-message bg-purple-900 bg-opacity-30 rounded-lg p-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                            SN
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-white font-medium text-sm">Siti N.</span>
+                                <span class="text-xs text-gray-500">14:08</span>
+                                <span class="bg-teal-600 text-white text-xs px-2 py-0.5 rounded">Question</span>
+                            </div>
+                            <p class="text-gray-300 text-sm">
+                                Apakah Redux masih relevant di 2024 dengan adanya Context API?
+                            </p>
+                            <div class="flex items-center gap-3 mt-2">
+                                <button class="text-xs text-gray-400 hover:text-white">
+                                    <i class="fas fa-thumbs-up mr-1"></i>12
+                                </button>
+                                <button class="text-xs text-gray-400 hover:text-white">
+                                    <i class="fas fa-reply mr-1"></i>Reply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Code Share -->
+                <div class="chat-message">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                            BS
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-white font-medium text-sm">Dr. Bambang Suryono</span>
+                                <span class="text-xs text-gray-500">14:10</span>
+                                <span class="bg-purple-600 text-white text-xs px-2 py-0.5 rounded">Host</span>
+                            </div>
+                            <div class="bg-gray-900 rounded-lg p-3 mt-2">
+                                <pre class="text-xs text-green-400"><code>const store = createStore(
+  rootReducer,
+  applyMiddleware(thunk)
+);</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Poll Result -->
+                <div class="bg-gray-700 rounded-lg p-3">
+                    <p class="text-white font-medium text-sm mb-2">
+                        <i class="fas fa-poll mr-2"></i>Quick Poll: Your Redux Experience?
+                    </p>
+                    <div class="space-y-2">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-gray-300">Beginner</span>
+                                <span class="text-gray-400">45%</span>
+                            </div>
+                            <div class="w-full bg-gray-600 rounded-full h-2">
+                                <div class="bg-purple-500 h-2 rounded-full" style="width: 45%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-gray-300">Intermediate</span>
+                                <span class="text-gray-400">35%</span>
+                            </div>
+                            <div class="w-full bg-gray-600 rounded-full h-2">
+                                <div class="bg-purple-500 h-2 rounded-full" style="width: 35%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-gray-300">Advanced</span>
+                                <span class="text-gray-400">20%</span>
+                            </div>
+                            <div class="w-full bg-gray-600 rounded-full h-2">
+                                <div class="bg-purple-500 h-2 rounded-full" style="width: 20%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat Input -->
+            <div class="border-t border-gray-700 p-4">
+                <div class="flex gap-2">
+                    <input type="text" placeholder="Type a message..." 
+                           class="flex-1 bg-gray-700 text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <button class="text-gray-400 hover:text-white p-2">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-white p-2">
+                        <i class="fas fa-smile"></i>
+                    </button>
+                    <button class="gradient-primary text-white px-4 py-2 rounded-lg hover:opacity-90">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reaction Overlay -->
+    <div id="reactionContainer" class="fixed bottom-20 right-96 pointer-events-none"></div>
+
+    <!-- Recording Indicator -->
+    <div class="fixed top-20 left-4 bg-red-600 text-white px-3 py-2 rounded-lg flex items-center gap-2 shadow-lg">
+        <span class="w-3 h-3 bg-white rounded-full pulse-dot"></span>
+        <span class="text-sm font-medium">Recording</span>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="fixed top-20 right-4 bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg hidden" id="notification">
+        <div class="flex items-center gap-3">
+            <i class="fas fa-info-circle text-blue-500"></i>
+            <p class="text-sm">Siti N. raised their hand</p>
+        </div>
+    </div>
+
+    <script>
+        // Timer
+        let seconds = 5025; // 1:23:45 in seconds
+        setInterval(() => {
+            seconds++;
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            document.getElementById('sessionTimer').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }, 1000);
+        
+        // Reactions
+        function sendReaction(emoji) {
+            const container = document.getElementById('reactionContainer');
+            const reaction = document.createElement('div');
+            reaction.className = 'reaction-emoji';
+            reaction.textContent = emoji;
+            reaction.style.left = Math.random() * 200 + 'px';
+            container.appendChild(reaction);
+            
+            setTimeout(() => {
+                container.removeChild(reaction);
+            }, 2000);
+        }
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case 'd': // Toggle mic
+                        e.preventDefault();
+                        console.log('Toggle microphone');
+                        break;
+                    case 'e': // Toggle video
+                        e.preventDefault();
+                        console.log('Toggle video');
+                        break;
+                    case 's': // Share screen
+                        e.preventDefault();
+                        console.log('Toggle screen share');
+                        break;
+                }
+            }
+        });
+        
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.classList.remove('hidden');
+            setTimeout(() => {
+                notification.classList.add('hidden');
+            }, 5000);
+        }
+        
+        // Simulate incoming messages
+        setTimeout(() => {
+            showNotification();
+        }, 3000);
+    </script>
+</body>
+</html>

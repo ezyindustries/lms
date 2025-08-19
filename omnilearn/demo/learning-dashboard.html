@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Dashboard - DIGDAYA ACADEMY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        :root {
+            --primary-purple: #8B7FD7;
+            --primary-blue: #6B8CE8;
+            --primary-teal: #4ECDC4;
+            --accent-coral: #FF8A9A;
+            --accent-peach: #FFB199;
+        }
+        
+        .gradient-primary {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+        }
+        
+        .gradient-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .gradient-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .streak-day {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            background: #e5e7eb;
+        }
+        
+        .streak-day.active {
+            background: var(--primary-purple);
+        }
+        
+        .achievement-badge {
+            transition: all 0.3s;
+        }
+        
+        .achievement-badge:hover {
+            transform: scale(1.1);
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        /* Fix for Chart.js canvas growing infinitely */
+        .chart-container {
+            position: relative;
+            height: 300px !important;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .chart-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+        
+        #activityChart {
+            max-height: 300px !important;
+            height: 100% !important;
+            width: 100% !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="glass-effect shadow-2xl fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-32">
+                <div class="flex items-center space-x-10">
+                    <div class="flex items-center">
+                        <a href="index.html" class="flex items-center gap-4">
+                            <img src="digdaya-logo.png" alt="DIGDAYA ACADEMY" class="h-48">
+                            <div class="h-12 w-px bg-gray-300"></div>
+                            <img src="kemenkumkm-logo.png" alt="Kementerian UMKM" class="h-8">
+                        </a>
+                    </div>
+                    
+                    <div class="hidden lg:flex items-center space-x-1">
+                        <a href="index.html" class="text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium transition-colors rounded-lg hover:bg-purple-50">Beranda</a>
+                        <a href="marketplace.html" class="text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium transition-colors rounded-lg hover:bg-purple-50">Kursus</a>
+                        <a href="#" class="gradient-text px-4 py-2 text-sm font-semibold transition-all rounded-lg bg-purple-50">My Learning</a>
+                        <a href="ai-demo.html" class="text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium transition-colors rounded-lg hover:bg-purple-50">AI Tutor</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-purple-600 p-2 rounded-lg hover:bg-purple-50 transition-all relative">
+                        <i class="fas fa-bell text-lg"></i>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    <div class="flex items-center space-x-3">
+                        <img src="https://via.placeholder.com/40" alt="User" class="w-10 h-10 rounded-full">
+                        <div>
+                            <p class="text-gray-700 font-medium">Ahmad Sudrajat</p>
+                            <p class="text-xs text-gray-500">Level 12 • 3,450 XP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-36 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Welcome Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Welcome back, Ahmad! 👋</h1>
+                <p class="text-gray-600">Continue your learning journey and achieve your goals</p>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Total Courses -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 gradient-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-book text-white text-xl"></i>
+                        </div>
+                        <span class="text-sm text-green-600 font-medium">+12% this month</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">18</h3>
+                    <p class="text-gray-600 text-sm">Courses Enrolled</p>
+                </div>
+                
+                <!-- Completed -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 gradient-success rounded-lg flex items-center justify-center">
+                            <i class="fas fa-trophy text-white text-xl"></i>
+                        </div>
+                        <span class="text-sm text-green-600 font-medium">Well done!</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">7</h3>
+                    <p class="text-gray-600 text-sm">Courses Completed</p>
+                </div>
+                
+                <!-- Study Time -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clock text-white text-xl"></i>
+                        </div>
+                        <span class="text-sm text-purple-600 font-medium">2h 15m today</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">156h</h3>
+                    <p class="text-gray-600 text-sm">Total Study Time</p>
+                </div>
+                
+                <!-- Certificates -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 gradient-warning rounded-lg flex items-center justify-center">
+                            <i class="fas fa-certificate text-white text-xl"></i>
+                        </div>
+                        <span class="text-sm text-orange-600 font-medium">3 pending</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">5</h3>
+                    <p class="text-gray-600 text-sm">Certificates Earned</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left Column -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Current Courses -->
+                    <div class="bg-white rounded-xl shadow-lg">
+                        <div class="p-6 border-b">
+                            <div class="flex justify-between items-center">
+                                <h2 class="text-xl font-bold text-gray-900">Continue Learning</h2>
+                                <a href="#" class="text-purple-600 hover:text-purple-700 text-sm font-medium">
+                                    View All <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6 space-y-4">
+                            <!-- Course 1 -->
+                            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                <div class="w-20 h-20 gradient-primary rounded-lg flex items-center justify-center">
+                                    <i class="fab fa-react text-white text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900 mb-1">Complete React & Redux</h3>
+                                    <p class="text-sm text-gray-600 mb-2">Dr. Bambang Suryono</p>
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex-1">
+                                            <div class="flex justify-between text-xs mb-1">
+                                                <span class="text-gray-600">Progress</span>
+                                                <span class="font-semibold text-purple-600">65%</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="gradient-primary h-2 rounded-full" style="width: 65%"></div>
+                                            </div>
+                                        </div>
+                                        <button class="gradient-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:shadow-lg transition-all">
+                                            Continue
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Course 2 -->
+                            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                <div class="w-20 h-20 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center">
+                                    <i class="fab fa-js text-white text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900 mb-1">JavaScript Advanced</h3>
+                                    <p class="text-sm text-gray-600 mb-2">Siti Nurhaliza</p>
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex-1">
+                                            <div class="flex justify-between text-xs mb-1">
+                                                <span class="text-gray-600">Progress</span>
+                                                <span class="font-semibold text-purple-600">32%</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="gradient-primary h-2 rounded-full" style="width: 32%"></div>
+                                            </div>
+                                        </div>
+                                        <button class="gradient-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:shadow-lg transition-all">
+                                            Continue
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Course 3 -->
+                            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-teal-500 rounded-lg flex items-center justify-center">
+                                    <i class="fab fa-node text-white text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900 mb-1">Node.js Backend Development</h3>
+                                    <p class="text-sm text-gray-600 mb-2">Budi Prasetyo</p>
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex-1">
+                                            <div class="flex justify-between text-xs mb-1">
+                                                <span class="text-gray-600">Progress</span>
+                                                <span class="font-semibold text-purple-600">89%</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="gradient-primary h-2 rounded-full" style="width: 89%"></div>
+                                            </div>
+                                        </div>
+                                        <button class="gradient-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:shadow-lg transition-all">
+                                            Continue
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Learning Activity Chart -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-xl font-bold text-gray-900">Learning Activity</h2>
+                            <select class="text-sm border rounded-lg px-3 py-1">
+                                <option>Last 7 Days</option>
+                                <option>Last 30 Days</option>
+                                <option>Last 3 Months</option>
+                            </select>
+                        </div>
+                        <!-- Fixed height container for chart - HARD CODED TO PREVENT GROWTH -->
+                        <div id="chartContainer" style="position: relative; width: 100%; height: 300px; max-height: 300px; overflow: hidden;">
+                            <!-- Canvas will be created dynamically by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Achievements -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-xl font-bold text-gray-900">Recent Achievements</h2>
+                            <a href="#" class="text-purple-600 hover:text-purple-700 text-sm font-medium">
+                                View All <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                        <div class="grid grid-cols-4 sm:grid-cols-6 gap-4">
+                            <div class="achievement-badge cursor-pointer">
+                                <div class="w-16 h-16 gradient-primary rounded-full flex items-center justify-center shadow-lg">
+                                    <i class="fas fa-fire text-white text-2xl"></i>
+                                </div>
+                                <p class="text-xs text-center mt-2 text-gray-600">7-Day Streak</p>
+                            </div>
+                            <div class="achievement-badge cursor-pointer">
+                                <div class="w-16 h-16 gradient-success rounded-full flex items-center justify-center shadow-lg">
+                                    <i class="fas fa-trophy text-white text-2xl"></i>
+                                </div>
+                                <p class="text-xs text-center mt-2 text-gray-600">First Course</p>
+                            </div>
+                            <div class="achievement-badge cursor-pointer">
+                                <div class="w-16 h-16 gradient-warning rounded-full flex items-center justify-center shadow-lg">
+                                    <i class="fas fa-star text-white text-2xl"></i>
+                                </div>
+                                <p class="text-xs text-center mt-2 text-gray-600">Top Student</p>
+                            </div>
+                            <div class="achievement-badge cursor-pointer">
+                                <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full flex items-center justify-center shadow-lg">
+                                    <i class="fas fa-code text-white text-2xl"></i>
+                                </div>
+                                <p class="text-xs text-center mt-2 text-gray-600">Code Master</p>
+                            </div>
+                            <div class="achievement-badge cursor-pointer opacity-50">
+                                <div class="w-16 h-16 bg-gray-300 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-lock text-white text-2xl"></i>
+                                </div>
+                                <p class="text-xs text-center mt-2 text-gray-600">Locked</p>
+                            </div>
+                            <div class="achievement-badge cursor-pointer opacity-50">
+                                <div class="w-16 h-16 bg-gray-300 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-lock text-white text-2xl"></i>
+                                </div>
+                                <p class="text-xs text-center mt-2 text-gray-600">Locked</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="space-y-6">
+                    <!-- Learning Streak -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold text-gray-900">Learning Streak</h3>
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-fire text-orange-500"></i>
+                                <span class="font-bold text-gray-900">7 Days</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-1 mb-4">
+                            <div class="text-center">
+                                <p class="text-xs text-gray-500 mb-1">S</p>
+                                <div class="streak-day active"></div>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-xs text-gray-500 mb-1">M</p>
+                                <div class="streak-day active"></div>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-xs text-gray-500 mb-1">T</p>
+                                <div class="streak-day active"></div>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-xs text-gray-500 mb-1">W</p>
+                                <div class="streak-day active"></div>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-xs text-gray-500 mb-1">T</p>
+                                <div class="streak-day active"></div>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-xs text-gray-500 mb-1">F</p>
+                                <div class="streak-day active"></div>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-xs text-gray-500 mb-1">S</p>
+                                <div class="streak-day active"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600">Keep it up! You're on fire! 🔥</p>
+                    </div>
+                    
+                    <!-- Weekly Goal -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="font-semibold text-gray-900 mb-4">Weekly Goal</h3>
+                        <div class="relative w-32 h-32 mx-auto mb-4">
+                            <svg class="progress-ring" width="128" height="128">
+                                <circle cx="64" cy="64" r="56" stroke="#e5e7eb" stroke-width="8" fill="none"/>
+                                <circle cx="64" cy="64" r="56" stroke="url(#gradient)" stroke-width="8" fill="none"
+                                        stroke-dasharray="351.86" stroke-dashoffset="88" stroke-linecap="round"/>
+                                <defs>
+                                    <linearGradient id="gradient">
+                                        <stop offset="0%" stop-color="#8B7FD7"/>
+                                        <stop offset="100%" stop-color="#6B8CE8"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <p class="text-2xl font-bold text-gray-900">75%</p>
+                                    <p class="text-xs text-gray-600">Complete</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Study Time</span>
+                                <span class="font-medium text-gray-900">15h / 20h</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Lessons Completed</span>
+                                <span class="font-medium text-gray-900">12 / 15</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-600">Quizzes Passed</span>
+                                <span class="font-medium text-gray-900">3 / 5</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Upcoming Sessions -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="font-semibold text-gray-900 mb-4">Upcoming Live Sessions</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-video text-purple-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-900 text-sm">React Hooks Deep Dive</h4>
+                                    <p class="text-xs text-gray-600">Today, 3:00 PM</p>
+                                    <button class="text-xs text-purple-600 font-medium mt-1">Set Reminder</button>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-chalkboard-teacher text-blue-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-900 text-sm">Q&A with Instructor</h4>
+                                    <p class="text-xs text-gray-600">Tomorrow, 10:00 AM</p>
+                                    <button class="text-xs text-purple-600 font-medium mt-1">Set Reminder</button>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-users text-green-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-900 text-sm">Study Group: Redux</h4>
+                                    <p class="text-xs text-gray-600">Dec 20, 2:00 PM</p>
+                                    <button class="text-xs text-purple-600 font-medium mt-1">Join Group</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recommendations -->
+                    <div class="bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl p-6 text-white">
+                        <h3 class="font-semibold mb-3">Recommended for You</h3>
+                        <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-lg p-4 mb-3">
+                            <h4 class="font-medium mb-1">TypeScript Fundamentals</h4>
+                            <p class="text-sm opacity-90 mb-2">Perfect next step after JavaScript</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div class="flex text-yellow-300">
+                                        <i class="fas fa-star text-xs"></i>
+                                        <i class="fas fa-star text-xs"></i>
+                                        <i class="fas fa-star text-xs"></i>
+                                        <i class="fas fa-star text-xs"></i>
+                                        <i class="fas fa-star text-xs"></i>
+                                    </div>
+                                    <span class="text-xs">4.9</span>
+                                </div>
+                                <button class="bg-white text-purple-600 px-3 py-1 rounded-lg text-sm font-medium hover:bg-gray-100">
+                                    Enroll
+                                </button>
+                            </div>
+                        </div>
+                        <a href="marketplace.html" class="text-sm font-medium hover:underline">
+                            Browse More Courses <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // COMPLETE REWRITE - Fix Chart.js infinite growth bug
+        (function() {
+            let chartInstance = null;
+            
+            function createChart() {
+                // Get container
+                const container = document.getElementById('chartContainer');
+                if (!container) {
+                    console.error('Chart container not found');
+                    return;
+                }
+                
+                // Clear container completely
+                container.innerHTML = '';
+                
+                // Create new canvas element with fixed attributes
+                const canvas = document.createElement('canvas');
+                canvas.id = 'activityChart';
+                canvas.style.display = 'block';
+                canvas.style.width = '100%';
+                canvas.style.height = '300px';
+                canvas.style.maxHeight = '300px';
+                canvas.width = container.offsetWidth;
+                canvas.height = 300;
+                
+                // Add canvas to container
+                container.appendChild(canvas);
+                
+                // Get context
+                const ctx = canvas.getContext('2d');
+                
+                // Destroy existing chart if any
+                if (chartInstance) {
+                    chartInstance.destroy();
+                    chartInstance = null;
+                }
+                
+                // Create new chart
+                chartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [{
+                            label: 'Study Hours',
+                            data: [2, 3.5, 2.5, 4, 3, 5, 2.25],
+                            borderColor: '#8B7FD7',
+                            backgroundColor: 'rgba(139, 127, 215, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 2,
+                            pointBackgroundColor: '#8B7FD7',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: false, // IMPORTANT: Disable responsive to prevent growth
+                        maintainAspectRatio: false,
+                        animation: {
+                            duration: 750
+                        },
+                        interaction: {
+                            mode: 'index',
+                            intersect: false
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                titleColor: '#fff',
+                                bodyColor: '#fff',
+                                padding: 12,
+                                displayColors: false,
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.parsed.y + ' hours';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 6,
+                                grid: {
+                                    borderDash: [5, 5],
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                },
+                                ticks: {
+                                    stepSize: 1,
+                                    callback: function(value) {
+                                        return value + 'h';
+                                    }
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+                
+                // Lock canvas size after creation
+                canvas.style.cssText = 'display: block; width: 100% !important; height: 300px !important; max-height: 300px !important;';
+                
+                // Store chart instance globally for debugging
+                window.activityChartInstance = chartInstance;
+            }
+            
+            // Initialize when DOM is ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', createChart);
+            } else {
+                // DOM is already loaded
+                setTimeout(createChart, 100);
+            }
+            
+            // Clean up on page unload
+            window.addEventListener('beforeunload', function() {
+                if (chartInstance) {
+                    chartInstance.destroy();
+                    chartInstance = null;
+                }
+            });
+            
+            // Prevent multiple initializations
+            window.addEventListener('resize', function() {
+                // Do nothing on resize to prevent chart growth
+                return false;
+            });
+        })();
+    </script>
+</body>
+</html>

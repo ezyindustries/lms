@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - DIGDAYA ACADEMY</title>
+    <!-- Tailwind CDN - Hanya untuk demo/development. Untuk production gunakan Tailwind CLI atau PostCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Suppress Tailwind CDN warning di console untuk demo
+        console.warn = (function() {
+            const originalWarn = console.warn;
+            return function() {
+                if (arguments[0] && arguments[0].includes && arguments[0].includes('cdn.tailwindcss.com')) {
+                    return;
+                }
+                originalWarn.apply(console, arguments);
+            };
+        })();
+    </script>
+    <!-- Font Awesome CDN with multiple fallbacks -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" 
+          integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" 
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Backup CDN -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.1/css/all.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        :root {
+            --primary-purple: #8B7FD7;
+            --primary-blue: #6B8CE8;
+            --primary-teal: #4ECDC4;
+            --accent-coral: #FF8A9A;
+            --accent-peach: #FFB199;
+            --accent-lavender: #C5A8FF;
+            --soft-mint: #A8E6CF;
+            --soft-rose: #FFB6C1;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .gradient-primary {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+        }
+        
+        .gradient-success {
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--soft-mint) 100%);
+        }
+        
+        .gradient-accent {
+            background: linear-gradient(135deg, var(--accent-coral) 0%, var(--accent-peach) 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .sidebar-item:hover {
+            background: linear-gradient(90deg, rgba(139, 127, 215, 0.1) 0%, transparent 100%);
+        }
+        
+        .sidebar-item.active {
+            background: linear-gradient(90deg, rgba(139, 127, 215, 0.2) 0%, transparent 100%);
+            border-left: 3px solid var(--primary-purple);
+        }
+        
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .drag-over {
+            background: rgba(139, 127, 215, 0.1);
+            border: 2px dashed var(--primary-purple);
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid var(--primary-purple);
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background: var(--primary-purple);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* Icon fallback styles */
+        .icon-edit:before { content: "✏️"; }
+        .icon-trash:before { content: "🗑️"; }
+        .icon-eye:before { content: "👁️"; }
+        .icon-plus:before { content: "➕"; }
+        .icon-home:before { content: "🏠"; }
+        .icon-users:before { content: "👥"; }
+        .icon-chart:before { content: "📊"; }
+        .icon-bell:before { content: "🔔"; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Main Container -->
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-xl">
+            <div class="p-6 gradient-primary">
+                <h1 class="text-2xl font-bold text-white">Admin Panel</h1>
+                <p class="text-purple-100 text-sm mt-1">DIGDAYA ACADEMY</p>
+            </div>
+            
+            <nav class="p-4">
+                <a href="#dashboard" class="sidebar-item active flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-all">
+                    <i class="fas fa-chart-line text-purple-600 w-5"></i>
+                    <span class="text-gray-700 font-medium">Dashboard</span>
+                </a>
+                <a href="#banner" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-all">
+                    <i class="fas fa-images text-purple-600 w-5"></i>
+                    <span class="text-gray-700 font-medium">Banner & Hero</span>
+                </a>
+                <a href="#courses" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-all">
+                    <i class="fas fa-graduation-cap text-purple-600 w-5"></i>
+                    <span class="text-gray-700 font-medium">Materi Kursus</span>
+                </a>
+                <a href="#products" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-all">
+                    <i class="fas fa-shopping-bag text-purple-600 w-5"></i>
+                    <span class="text-gray-700 font-medium">Produk & Dagangan</span>
+                </a>
+                <a href="#homepage" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-all">
+                    <i class="fas fa-home text-purple-600 w-5"></i>
+                    <span class="text-gray-700 font-medium">Homepage Editor</span>
+                </a>
+                <a href="#users" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-all">
+                    <i class="fas fa-users text-purple-600 w-5"></i>
+                    <span class="text-gray-700 font-medium">Manajemen User</span>
+                </a>
+                <a href="#analytics" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-all">
+                    <i class="fas fa-chart-bar text-purple-600 w-5"></i>
+                    <span class="text-gray-700 font-medium">Analytics</span>
+                </a>
+                <a href="#settings" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-all">
+                    <i class="fas fa-cog text-purple-600 w-5"></i>
+                    <span class="text-gray-700 font-medium">Pengaturan</span>
+                </a>
+            </nav>
+            
+            <div class="absolute bottom-0 left-0 right-0 p-4 border-t">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 gradient-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-gray-800">Admin</p>
+                        <p class="text-xs text-gray-500">admin@digdaya.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto" id="main-content">
+            <!-- Top Bar -->
+            <header class="bg-white shadow-sm border-b">
+                <div class="flex items-center justify-between px-8 py-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">Dashboard Overview</h2>
+                        <p class="text-sm text-gray-500 mt-1">Kelola semua aspek platform DIGDAYA ACADEMY</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button class="relative p-2 text-gray-600 hover:text-purple-600 transition-colors">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                        </button>
+                        <button class="px-4 py-2 gradient-primary text-white rounded-lg hover:shadow-lg transition-all">
+                            <i class="fas fa-eye mr-2"></i>
+                            Lihat Website
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Content -->
+            <div class="p-8">
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 gradient-primary rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-white"></i>
+                            </div>
+                            <span class="text-xs text-green-600 font-semibold">+12.5%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">45,231</h3>
+                        <p class="text-sm text-gray-500 mt-1">Total Pengguna</p>
+                    </div>
+                    
+                    <div class="stat-card bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 gradient-success rounded-lg flex items-center justify-center">
+                                <i class="fas fa-book text-white"></i>
+                            </div>
+                            <span class="text-xs text-green-600 font-semibold">+8.2%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">782</h3>
+                        <p class="text-sm text-gray-500 mt-1">Kursus Aktif</p>
+                    </div>
+                    
+                    <div class="stat-card bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 gradient-accent rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shopping-cart text-white"></i>
+                            </div>
+                            <span class="text-xs text-green-600 font-semibold">+24.3%</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">Rp 458.7M</h3>
+                        <p class="text-sm text-gray-500 mt-1">Revenue Bulan Ini</p>
+                    </div>
+                    
+                    <div class="stat-card bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-400 to-pink-400 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-star text-white"></i>
+                            </div>
+                            <span class="text-xs text-green-600 font-semibold">+0.3</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">4.8</h3>
+                        <p class="text-sm text-gray-500 mt-1">Rating Rata-rata</p>
+                    </div>
+                </div>
+                
+                <!-- Banner Management Section -->
+                <div class="bg-white rounded-xl shadow-sm mb-8">
+                    <div class="border-b px-6 py-4">
+                        <h3 class="text-lg font-bold text-gray-800">
+                            <i class="fas fa-images mr-2 text-purple-600"></i>
+                            Manajemen Banner Homepage
+                        </h3>
+                    </div>
+                    <div class="p-6">
+                        <!-- Current Banners -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Banner Utama (Hero)</label>
+                                <div class="relative group">
+                                    <div class="w-full h-48 rounded-lg shadow-sm gradient-primary flex items-center justify-center text-white">
+                                        <div class="text-center">
+                                            <i class="fas fa-image text-4xl mb-2"></i>
+                                            <p class="text-lg font-semibold">Hero Banner</p>
+                                        </div>
+                                    </div>
+                                    <div class="absolute inset-0 bg-black bg-opacity-50 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <button class="px-4 py-2 bg-white text-purple-600 rounded-lg mr-2 hover:bg-purple-50">
+                                            <i class="fas fa-edit mr-2"></i>Edit
+                                        </button>
+                                        <button class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600">
+                                            <i class="fas fa-trash mr-2"></i>Hapus
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <input type="text" value="Wujudkan Keunggulan Anda Bersama DIGDAYA" 
+                                           class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 text-sm">
+                                    <textarea rows="2" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 text-sm mt-2"
+                                              placeholder="Deskripsi banner...">Platform pembelajaran premium dengan instruktur terbaik Indonesia</textarea>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Banner Promo</label>
+                                <div class="relative group">
+                                    <div class="w-full h-48 rounded-lg shadow-sm gradient-success flex items-center justify-center text-white">
+                                        <div class="text-center">
+                                            <i class="fas fa-bullhorn text-4xl mb-2"></i>
+                                            <p class="text-lg font-semibold">Promo Banner</p>
+                                        </div>
+                                    </div>
+                                    <div class="absolute inset-0 bg-black bg-opacity-50 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <button class="px-4 py-2 bg-white text-purple-600 rounded-lg mr-2 hover:bg-purple-50">
+                                            <i class="fas fa-edit mr-2"></i>Edit
+                                        </button>
+                                        <button class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600">
+                                            <i class="fas fa-trash mr-2"></i>Hapus
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <input type="text" value="Diskon 50% untuk 100 Pendaftar Pertama!" 
+                                           class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 text-sm">
+                                    <input type="text" value="PROMO2024" placeholder="Kode Promo"
+                                           class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 text-sm mt-2">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Upload New Banner -->
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-purple-400 transition-colors"
+                             ondragover="event.preventDefault(); this.classList.add('drag-over')"
+                             ondragleave="this.classList.remove('drag-over')"
+                             ondrop="event.preventDefault(); this.classList.remove('drag-over')">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-purple-400 mb-3"></i>
+                            <p class="text-gray-600 mb-2">Drag & drop gambar banner di sini</p>
+                            <p class="text-sm text-gray-400 mb-4">atau</p>
+                            <button class="px-6 py-2 gradient-primary text-white rounded-lg hover:shadow-lg transition-all">
+                                Pilih File
+                            </button>
+                            <p class="text-xs text-gray-400 mt-3">Format: JPG, PNG, WebP. Max 5MB. Rekomendasi: 1920x600px</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Course Management Section -->
+                <div class="bg-white rounded-xl shadow-sm mb-8">
+                    <div class="border-b px-6 py-4 flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-gray-800">
+                            <i class="fas fa-graduation-cap mr-2 text-purple-600"></i>
+                            Manajemen Kursus
+                        </h3>
+                        <button class="px-4 py-2 gradient-primary text-white rounded-lg hover:shadow-lg transition-all text-sm">
+                            <i class="fas fa-plus mr-2"></i>
+                            Tambah Kursus Baru
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <!-- Search and Filter -->
+                        <div class="flex gap-4 mb-6">
+                            <div class="flex-1 relative">
+                                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" placeholder="Cari kursus..." 
+                                       class="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                            </div>
+                            <select class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                <option>Semua Kategori</option>
+                                <option>Programming</option>
+                                <option>Design</option>
+                                <option>Marketing</option>
+                                <option>Business</option>
+                            </select>
+                            <select class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                <option>Status: Semua</option>
+                                <option>Aktif</option>
+                                <option>Draft</option>
+                                <option>Arsip</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Course Table -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Kursus</th>
+                                        <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Instruktur</th>
+                                        <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Harga</th>
+                                        <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Siswa</th>
+                                        <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Rating</th>
+                                        <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Status</th>
+                                        <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="py-3 px-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center text-white font-bold text-sm">
+                                                    R
+                                                </div>
+                                                <div>
+                                                    <p class="font-semibold text-gray-800">React Development 2024</p>
+                                                    <p class="text-xs text-gray-500">Programming</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-4 text-sm text-gray-600">Dr. Bambang Suryono</td>
+                                        <td class="py-3 px-4 text-sm font-semibold text-gray-800">Rp 2,999,000</td>
+                                        <td class="py-3 px-4 text-sm text-gray-600">1,234</td>
+                                        <td class="py-3 px-4">
+                                            <div class="flex items-center gap-1">
+                                                <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                <span class="text-sm text-gray-700">4.8</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-4">
+                                            <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-semibold">Aktif</span>
+                                        </td>
+                                        <td class="py-3 px-4">
+                                            <div class="flex items-center gap-2">
+                                                <button class="p-1 text-blue-600 hover:bg-blue-50 rounded">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="p-1 text-purple-600 hover:bg-purple-50 rounded">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="p-1 text-red-600 hover:bg-red-50 rounded">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="py-3 px-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold text-xs">
+                                                    AI
+                                                </div>
+                                                <div>
+                                                    <p class="font-semibold text-gray-800">AI & Machine Learning</p>
+                                                    <p class="text-xs text-gray-500">Technology</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-4 text-sm text-gray-600">Prof. Siti Nurhaliza</td>
+                                        <td class="py-3 px-4 text-sm font-semibold text-gray-800">Rp 4,999,000</td>
+                                        <td class="py-3 px-4 text-sm text-gray-600">892</td>
+                                        <td class="py-3 px-4">
+                                            <div class="flex items-center gap-1">
+                                                <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                <span class="text-sm text-gray-700">4.9</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-4">
+                                            <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-semibold">Aktif</span>
+                                        </td>
+                                        <td class="py-3 px-4">
+                                            <div class="flex items-center gap-2">
+                                                <button class="p-1 text-blue-600 hover:bg-blue-50 rounded">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="p-1 text-purple-600 hover:bg-purple-50 rounded">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="p-1 text-red-600 hover:bg-red-50 rounded">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b hover:bg-gray-50">
+                                        <td class="py-3 px-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-lg gradient-success flex items-center justify-center text-white font-bold text-xs">
+                                                    DM
+                                                </div>
+                                                <div>
+                                                    <p class="font-semibold text-gray-800">Digital Marketing UMKM</p>
+                                                    <p class="text-xs text-gray-500">Marketing</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-4 text-sm text-gray-600">Ir. Ahmad Wijaya</td>
+                                        <td class="py-3 px-4 text-sm font-semibold text-gray-800">Rp 1,499,000</td>
+                                        <td class="py-3 px-4 text-sm text-gray-600">2,456</td>
+                                        <td class="py-3 px-4">
+                                            <div class="flex items-center gap-1">
+                                                <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                <span class="text-sm text-gray-700">4.7</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-4">
+                                            <span class="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded-full font-semibold">Draft</span>
+                                        </td>
+                                        <td class="py-3 px-4">
+                                            <div class="flex items-center gap-2">
+                                                <button class="p-1 text-blue-600 hover:bg-blue-50 rounded">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="p-1 text-purple-600 hover:bg-purple-50 rounded">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="p-1 text-red-600 hover:bg-red-50 rounded">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div class="flex items-center justify-between mt-6">
+                            <p class="text-sm text-gray-600">Menampilkan 1-10 dari 782 kursus</p>
+                            <div class="flex items-center gap-2">
+                                <button class="px-3 py-1 border rounded-lg hover:bg-gray-50">
+                                    <i class="fas fa-chevron-left text-sm"></i>
+                                </button>
+                                <button class="px-3 py-1 gradient-primary text-white rounded-lg">1</button>
+                                <button class="px-3 py-1 border rounded-lg hover:bg-gray-50">2</button>
+                                <button class="px-3 py-1 border rounded-lg hover:bg-gray-50">3</button>
+                                <span class="px-2">...</span>
+                                <button class="px-3 py-1 border rounded-lg hover:bg-gray-50">79</button>
+                                <button class="px-3 py-1 border rounded-lg hover:bg-gray-50">
+                                    <i class="fas fa-chevron-right text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Homepage Editor Section -->
+                <div class="bg-white rounded-xl shadow-sm mb-8">
+                    <div class="border-b px-6 py-4">
+                        <h3 class="text-lg font-bold text-gray-800">
+                            <i class="fas fa-home mr-2 text-purple-600"></i>
+                            Homepage Editor
+                        </h3>
+                    </div>
+                    <div class="p-6">
+                        <!-- Tabs -->
+                        <div class="flex gap-6 border-b mb-6">
+                            <button class="pb-3 px-1 font-semibold text-purple-600 tab-active">Layout</button>
+                            <button class="pb-3 px-1 text-gray-600 hover:text-purple-600 transition-colors">Konten</button>
+                            <button class="pb-3 px-1 text-gray-600 hover:text-purple-600 transition-colors">SEO</button>
+                            <button class="pb-3 px-1 text-gray-600 hover:text-purple-600 transition-colors">Pop-ups</button>
+                        </div>
+                        
+                        <!-- Section Manager -->
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 border rounded-lg hover:shadow-sm transition-shadow">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-grip-vertical text-gray-400 cursor-move"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Hero Section</p>
+                                        <p class="text-sm text-gray-500">Banner utama dengan CTA</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <button class="p-2 text-blue-600 hover:bg-blue-50 rounded">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 border rounded-lg hover:shadow-sm transition-shadow">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-grip-vertical text-gray-400 cursor-move"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Statistik Platform</p>
+                                        <p class="text-sm text-gray-500">Angka pencapaian dan kredibilitas</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <button class="p-2 text-blue-600 hover:bg-blue-50 rounded">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 border rounded-lg hover:shadow-sm transition-shadow">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-grip-vertical text-gray-400 cursor-move"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Kursus Populer</p>
+                                        <p class="text-sm text-gray-500">Showcase kursus terlaris</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <button class="p-2 text-blue-600 hover:bg-blue-50 rounded">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 border rounded-lg hover:shadow-sm transition-shadow">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-grip-vertical text-gray-400 cursor-move"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Testimonial</p>
+                                        <p class="text-sm text-gray-500">Review dari siswa sukses</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <button class="p-2 text-blue-600 hover:bg-blue-50 rounded">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 border rounded-lg hover:shadow-sm transition-shadow opacity-50">
+                                <div class="flex items-center gap-4">
+                                    <i class="fas fa-grip-vertical text-gray-400 cursor-move"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Newsletter</p>
+                                        <p class="text-sm text-gray-500">Form berlangganan email</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                    <button class="p-2 text-blue-600 hover:bg-blue-50 rounded">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="mt-6 w-full py-3 border-2 border-dashed border-purple-300 text-purple-600 rounded-lg hover:bg-purple-50 transition-colors">
+                            <i class="fas fa-plus mr-2"></i>
+                            Tambah Section Baru
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-6 text-white">
+                        <i class="fas fa-rocket text-3xl mb-4"></i>
+                        <h4 class="text-lg font-bold mb-2">Launch Campaign</h4>
+                        <p class="text-sm text-purple-100 mb-4">Buat kampanye marketing baru</p>
+                        <button class="px-4 py-2 bg-white text-purple-600 rounded-lg hover:bg-purple-50 transition-colors text-sm font-semibold">
+                            Mulai Sekarang
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl p-6 text-white">
+                        <i class="fas fa-bullhorn text-3xl mb-4"></i>
+                        <h4 class="text-lg font-bold mb-2">Broadcast Message</h4>
+                        <p class="text-sm text-teal-100 mb-4">Kirim notifikasi ke semua user</p>
+                        <button class="px-4 py-2 bg-white text-teal-600 rounded-lg hover:bg-teal-50 transition-colors text-sm font-semibold">
+                            Kirim Broadcast
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-coral-500 to-coral-600 rounded-xl p-6 text-white" style="background: linear-gradient(135deg, var(--accent-coral), var(--accent-peach));">
+                        <i class="fas fa-chart-pie text-3xl mb-4"></i>
+                        <h4 class="text-lg font-bold mb-2">Generate Report</h4>
+                        <p class="text-sm text-red-100 mb-4">Download laporan bulanan</p>
+                        <button class="px-4 py-2 bg-white text-red-600 rounded-lg hover:bg-red-50 transition-colors text-sm font-semibold">
+                            Download Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Check if Font Awesome loaded
+        window.addEventListener('load', function() {
+            // Test if Font Awesome is loaded by checking computed style
+            const testIcon = document.createElement('i');
+            testIcon.className = 'fas fa-edit';
+            testIcon.style.position = 'absolute';
+            testIcon.style.visibility = 'hidden';
+            document.body.appendChild(testIcon);
+            
+            const computedStyle = window.getComputedStyle(testIcon, ':before');
+            const fontFamily = computedStyle.getPropertyValue('font-family');
+            
+            if (!fontFamily || !fontFamily.includes('Font Awesome')) {
+                console.warn('Font Awesome not loaded, using fallback icons');
+                // Add fallback class to all icons
+                document.querySelectorAll('i.fas, i.far, i.fab').forEach(icon => {
+                    if (icon.classList.contains('fa-edit')) icon.innerHTML = '✏️';
+                    else if (icon.classList.contains('fa-trash')) icon.innerHTML = '🗑️';
+                    else if (icon.classList.contains('fa-eye')) icon.innerHTML = '👁️';
+                    else if (icon.classList.contains('fa-plus')) icon.innerHTML = '➕';
+                    else if (icon.classList.contains('fa-home')) icon.innerHTML = '🏠';
+                    else if (icon.classList.contains('fa-users')) icon.innerHTML = '👥';
+                    else if (icon.classList.contains('fa-chart-line')) icon.innerHTML = '📈';
+                    else if (icon.classList.contains('fa-chart-bar')) icon.innerHTML = '📊';
+                    else if (icon.classList.contains('fa-bell')) icon.innerHTML = '🔔';
+                    else if (icon.classList.contains('fa-cog')) icon.innerHTML = '⚙️';
+                    else if (icon.classList.contains('fa-graduation-cap')) icon.innerHTML = '🎓';
+                    else if (icon.classList.contains('fa-shopping-bag')) icon.innerHTML = '🛍️';
+                    else if (icon.classList.contains('fa-images')) icon.innerHTML = '🖼️';
+                    else if (icon.classList.contains('fa-star')) icon.innerHTML = '⭐';
+                    else if (icon.classList.contains('fa-book')) icon.innerHTML = '📚';
+                    else if (icon.classList.contains('fa-shopping-cart')) icon.innerHTML = '🛒';
+                    else if (icon.classList.contains('fa-search')) icon.innerHTML = '🔍';
+                    else if (icon.classList.contains('fa-chevron-left')) icon.innerHTML = '◀';
+                    else if (icon.classList.contains('fa-chevron-right')) icon.innerHTML = '▶';
+                    else if (icon.classList.contains('fa-grip-vertical')) icon.innerHTML = '⋮⋮';
+                    else if (icon.classList.contains('fa-cloud-upload-alt')) icon.innerHTML = '☁️';
+                    else if (icon.classList.contains('fa-rocket')) icon.innerHTML = '🚀';
+                    else if (icon.classList.contains('fa-bullhorn')) icon.innerHTML = '📢';
+                    else if (icon.classList.contains('fa-chart-pie')) icon.innerHTML = '📊';
+                    else if (icon.classList.contains('fa-info')) icon.innerHTML = 'ℹ️';
+                    else if (icon.classList.contains('fa-user')) icon.innerHTML = '👤';
+                });
+            }
+            
+            document.body.removeChild(testIcon);
+        });
+        
+        // Content templates for each menu
+        const contentTemplates = {
+            dashboard: `
+                <!-- Dashboard Content -->
+                <div class="p-8">
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="stat-card bg-white rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 gradient-primary rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-users text-white"></i>
+                                </div>
+                                <span class="text-xs text-green-600 font-semibold">+12.5%</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">45,231</h3>
+                            <p class="text-sm text-gray-500 mt-1">Total Pengguna</p>
+                        </div>
+                        
+                        <div class="stat-card bg-white rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 gradient-success rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-book text-white"></i>
+                                </div>
+                                <span class="text-xs text-green-600 font-semibold">+8.2%</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">782</h3>
+                            <p class="text-sm text-gray-500 mt-1">Kursus Aktif</p>
+                        </div>
+                        
+                        <div class="stat-card bg-white rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 gradient-accent rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-shopping-cart text-white"></i>
+                                </div>
+                                <span class="text-xs text-green-600 font-semibold">+24.3%</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">Rp 458.7M</h3>
+                            <p class="text-sm text-gray-500 mt-1">Revenue Bulan Ini</p>
+                        </div>
+                        
+                        <div class="stat-card bg-white rounded-xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-purple-400 to-pink-400 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-star text-white"></i>
+                                </div>
+                                <span class="text-xs text-green-600 font-semibold">+0.3</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">4.8</h3>
+                            <p class="text-sm text-gray-500 mt-1">Rating Rata-rata</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Activity -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">
+                            <i class="fas fa-clock mr-2 text-purple-600"></i>
+                            Aktivitas Terkini
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-4 p-3 hover:bg-gray-50 rounded-lg">
+                                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user-plus text-green-600 text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-semibold text-gray-800">Pengguna baru mendaftar</p>
+                                    <p class="text-xs text-gray-500">Ahmad Rizki - 5 menit yang lalu</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 p-3 hover:bg-gray-50 rounded-lg">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-shopping-bag text-blue-600 text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-semibold text-gray-800">Pembelian kursus baru</p>
+                                    <p class="text-xs text-gray-500">React Development - 12 menit yang lalu</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 p-3 hover:bg-gray-50 rounded-lg">
+                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-certificate text-purple-600 text-sm"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-semibold text-gray-800">Sertifikat diterbitkan</p>
+                                    <p class="text-xs text-gray-500">Python untuk Pemula - 25 menit yang lalu</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            
+            banner: `
+                <!-- Banner Management Content -->
+                <div class="p-8">
+                    <div class="bg-white rounded-xl shadow-sm mb-8">
+                        <div class="border-b px-6 py-4">
+                            <h3 class="text-lg font-bold text-gray-800">
+                                <i class="fas fa-images mr-2 text-purple-600"></i>
+                                Manajemen Banner Homepage
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <!-- Current Banners -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Banner Utama (Hero)</label>
+                                    <div class="relative group">
+                                        <div class="w-full h-48 rounded-lg shadow-sm gradient-primary flex items-center justify-center text-white">
+                                            <div class="text-center">
+                                                <i class="fas fa-image text-4xl mb-2"></i>
+                                                <p class="text-lg font-semibold">Hero Banner</p>
+                                            </div>
+                                        </div>
+                                        <div class="absolute inset-0 bg-black bg-opacity-50 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <button class="px-4 py-2 bg-white text-purple-600 rounded-lg mr-2 hover:bg-purple-50">
+                                                <i class="fas fa-edit mr-2"></i>Edit
+                                            </button>
+                                            <button class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600">
+                                                <i class="fas fa-trash mr-2"></i>Hapus
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <input type="text" value="Wujudkan Keunggulan Anda Bersama DIGDAYA" 
+                                               class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 text-sm">
+                                        <textarea rows="2" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 text-sm mt-2"
+                                                  placeholder="Deskripsi banner...">Platform pembelajaran premium dengan instruktur terbaik Indonesia</textarea>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Banner Promo</label>
+                                    <div class="relative group">
+                                        <div class="w-full h-48 rounded-lg shadow-sm gradient-success flex items-center justify-center text-white">
+                                            <div class="text-center">
+                                                <i class="fas fa-bullhorn text-4xl mb-2"></i>
+                                                <p class="text-lg font-semibold">Promo Banner</p>
+                                            </div>
+                                        </div>
+                                        <div class="absolute inset-0 bg-black bg-opacity-50 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <button class="px-4 py-2 bg-white text-purple-600 rounded-lg mr-2 hover:bg-purple-50">
+                                                <i class="fas fa-edit mr-2"></i>Edit
+                                            </button>
+                                            <button class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600">
+                                                <i class="fas fa-trash mr-2"></i>Hapus
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <input type="text" value="Diskon 50% untuk 100 Pendaftar Pertama!" 
+                                               class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 text-sm">
+                                        <input type="text" value="PROMO2024" placeholder="Kode Promo"
+                                               class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 text-sm mt-2">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Upload New Banner -->
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-purple-400 transition-colors">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-purple-400 mb-3"></i>
+                                <p class="text-gray-600 mb-2">Drag & drop gambar banner di sini</p>
+                                <p class="text-sm text-gray-400 mb-4">atau</p>
+                                <button class="px-6 py-2 gradient-primary text-white rounded-lg hover:shadow-lg transition-all">
+                                    Pilih File
+                                </button>
+                                <p class="text-xs text-gray-400 mt-3">Format: JPG, PNG, WebP. Max 5MB. Rekomendasi: 1920x600px</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            
+            courses: `
+                <!-- Course Management Content -->
+                <div class="p-8">
+                    <div class="bg-white rounded-xl shadow-sm">
+                        <div class="border-b px-6 py-4 flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-gray-800">
+                                <i class="fas fa-graduation-cap mr-2 text-purple-600"></i>
+                                Manajemen Kursus
+                            </h3>
+                            <button class="px-4 py-2 gradient-primary text-white rounded-lg hover:shadow-lg transition-all text-sm">
+                                <i class="fas fa-plus mr-2"></i>
+                                Tambah Kursus Baru
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <!-- Search and Filter -->
+                            <div class="flex gap-4 mb-6">
+                                <div class="flex-1 relative">
+                                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                    <input type="text" placeholder="Cari kursus..." 
+                                           class="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                </div>
+                                <select class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                    <option>Semua Kategori</option>
+                                    <option>Programming</option>
+                                    <option>Design</option>
+                                    <option>Marketing</option>
+                                    <option>Business</option>
+                                </select>
+                                <select class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                    <option>Status: Semua</option>
+                                    <option>Aktif</option>
+                                    <option>Draft</option>
+                                    <option>Arsip</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Course Table -->
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="border-b">
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Kursus</th>
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Instruktur</th>
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Harga</th>
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Siswa</th>
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Rating</th>
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Status</th>
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b hover:bg-gray-50">
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center text-white font-bold text-sm">
+                                                        R
+                                                    </div>
+                                                    <div>
+                                                        <p class="font-semibold text-gray-800">React Development 2024</p>
+                                                        <p class="text-xs text-gray-500">Programming</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 px-4 text-sm text-gray-600">Dr. Bambang Suryono</td>
+                                            <td class="py-3 px-4 text-sm font-semibold text-gray-800">Rp 2,999,000</td>
+                                            <td class="py-3 px-4 text-sm text-gray-600">1,234</td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center gap-1">
+                                                    <i class="fas fa-star text-yellow-400 text-xs"></i>
+                                                    <span class="text-sm text-gray-700">4.8</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-semibold">Aktif</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center gap-2">
+                                                    <button class="p-1 text-blue-600 hover:bg-blue-50 rounded">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="p-1 text-purple-600 hover:bg-purple-50 rounded">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="p-1 text-red-600 hover:bg-red-50 rounded">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            
+            products: `
+                <!-- Product Management Content -->
+                <div class="p-8">
+                    <div class="bg-white rounded-xl shadow-sm">
+                        <div class="border-b px-6 py-4 flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-gray-800">
+                                <i class="fas fa-shopping-bag mr-2 text-purple-600"></i>
+                                Manajemen Produk & Dagangan
+                            </h3>
+                            <button class="px-4 py-2 gradient-primary text-white rounded-lg hover:shadow-lg transition-all text-sm">
+                                <i class="fas fa-plus mr-2"></i>
+                                Tambah Produk Baru
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <!-- Product Categories -->
+                            <div class="flex gap-4 mb-6">
+                                <button class="px-4 py-2 gradient-primary text-white rounded-lg text-sm">Semua</button>
+                                <button class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50 text-sm">Merchandise</button>
+                                <button class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50 text-sm">Buku</button>
+                                <button class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50 text-sm">Software</button>
+                                <button class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50 text-sm">Bundle</button>
+                            </div>
+                            
+                            <!-- Product Grid -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <!-- Product Card 1 -->
+                                <div class="border rounded-lg overflow-hidden hover:shadow-lg transition-all">
+                                    <div class="h-48 gradient-primary flex items-center justify-center text-white">
+                                        <i class="fas fa-tshirt text-5xl"></i>
+                                    </div>
+                                    <div class="p-4">
+                                        <h4 class="font-semibold text-gray-800 mb-2">T-Shirt DIGDAYA Academy</h4>
+                                        <p class="text-sm text-gray-600 mb-3">Kaos premium dengan logo DIGDAYA</p>
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="text-lg font-bold text-purple-600">Rp 149,000</span>
+                                            <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">Stok: 245</span>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button class="flex-1 py-2 border rounded-lg text-purple-600 hover:bg-purple-50 text-sm">
+                                                <i class="fas fa-edit mr-1"></i>Edit
+                                            </button>
+                                            <button class="flex-1 py-2 border rounded-lg text-red-600 hover:bg-red-50 text-sm">
+                                                <i class="fas fa-trash mr-1"></i>Hapus
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Product Card 2 -->
+                                <div class="border rounded-lg overflow-hidden hover:shadow-lg transition-all">
+                                    <div class="h-48 gradient-success flex items-center justify-center text-white">
+                                        <i class="fas fa-mug-hot text-5xl"></i>
+                                    </div>
+                                    <div class="p-4">
+                                        <h4 class="font-semibold text-gray-800 mb-2">Mug Premium DIGDAYA</h4>
+                                        <p class="text-sm text-gray-600 mb-3">Mug keramik dengan quote motivasi</p>
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="text-lg font-bold text-purple-600">Rp 89,000</span>
+                                            <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">Stok: 127</span>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button class="flex-1 py-2 border rounded-lg text-purple-600 hover:bg-purple-50 text-sm">
+                                                <i class="fas fa-edit mr-1"></i>Edit
+                                            </button>
+                                            <button class="flex-1 py-2 border rounded-lg text-red-600 hover:bg-red-50 text-sm">
+                                                <i class="fas fa-trash mr-1"></i>Hapus
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Product Card 3 -->
+                                <div class="border rounded-lg overflow-hidden hover:shadow-lg transition-all">
+                                    <div class="h-48 gradient-accent flex items-center justify-center text-white">
+                                        <i class="fas fa-book text-5xl"></i>
+                                    </div>
+                                    <div class="p-4">
+                                        <h4 class="font-semibold text-gray-800 mb-2">Buku Panduan Coding</h4>
+                                        <p class="text-sm text-gray-600 mb-3">500+ halaman tutorial lengkap</p>
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="text-lg font-bold text-purple-600">Rp 289,000</span>
+                                            <span class="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full">Stok: 45</span>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button class="flex-1 py-2 border rounded-lg text-purple-600 hover:bg-purple-50 text-sm">
+                                                <i class="fas fa-edit mr-1"></i>Edit
+                                            </button>
+                                            <button class="flex-1 py-2 border rounded-lg text-red-600 hover:bg-red-50 text-sm">
+                                                <i class="fas fa-trash mr-1"></i>Hapus
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            
+            homepage: `
+                <!-- Homepage Editor Content -->
+                <div class="p-8">
+                    <div class="bg-white rounded-xl shadow-sm">
+                        <div class="border-b px-6 py-4">
+                            <h3 class="text-lg font-bold text-gray-800">
+                                <i class="fas fa-home mr-2 text-purple-600"></i>
+                                Homepage Editor
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <!-- Tabs -->
+                            <div class="flex gap-6 border-b mb-6">
+                                <button class="pb-3 px-1 font-semibold text-purple-600 border-b-2 border-purple-600">Layout</button>
+                                <button class="pb-3 px-1 text-gray-600 hover:text-purple-600 transition-colors">Konten</button>
+                                <button class="pb-3 px-1 text-gray-600 hover:text-purple-600 transition-colors">SEO</button>
+                                <button class="pb-3 px-1 text-gray-600 hover:text-purple-600 transition-colors">Pop-ups</button>
+                            </div>
+                            
+                            <!-- Section Manager -->
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 border rounded-lg hover:shadow-sm transition-shadow">
+                                    <div class="flex items-center gap-4">
+                                        <i class="fas fa-grip-vertical text-gray-400 cursor-move"></i>
+                                        <div>
+                                            <p class="font-semibold text-gray-800">Hero Section</p>
+                                            <p class="text-sm text-gray-500">Banner utama dengan CTA</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                        <button class="p-2 text-blue-600 hover:bg-blue-50 rounded">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 border rounded-lg hover:shadow-sm transition-shadow">
+                                    <div class="flex items-center gap-4">
+                                        <i class="fas fa-grip-vertical text-gray-400 cursor-move"></i>
+                                        <div>
+                                            <p class="font-semibold text-gray-800">Statistik Platform</p>
+                                            <p class="text-sm text-gray-500">Angka pencapaian dan kredibilitas</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <label class="switch">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                        <button class="p-2 text-blue-600 hover:bg-blue-50 rounded">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="mt-6 w-full py-3 border-2 border-dashed border-purple-300 text-purple-600 rounded-lg hover:bg-purple-50 transition-colors">
+                                <i class="fas fa-plus mr-2"></i>
+                                Tambah Section Baru
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `,
+            
+            users: `
+                <!-- User Management Content -->
+                <div class="p-8">
+                    <div class="bg-white rounded-xl shadow-sm">
+                        <div class="border-b px-6 py-4 flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-gray-800">
+                                <i class="fas fa-users mr-2 text-purple-600"></i>
+                                Manajemen Pengguna
+                            </h3>
+                            <div class="flex gap-3">
+                                <button class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50 text-sm">
+                                    <i class="fas fa-download mr-2"></i>Export
+                                </button>
+                                <button class="px-4 py-2 gradient-primary text-white rounded-lg hover:shadow-lg transition-all text-sm">
+                                    <i class="fas fa-user-plus mr-2"></i>Tambah User
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <!-- Filter Bar -->
+                            <div class="flex gap-4 mb-6">
+                                <div class="flex-1 relative">
+                                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                    <input type="text" placeholder="Cari nama atau email..." 
+                                           class="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                </div>
+                                <select class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                    <option>Semua Role</option>
+                                    <option>Admin</option>
+                                    <option>Instructor</option>
+                                    <option>Student</option>
+                                </select>
+                                <select class="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                    <option>Status: Semua</option>
+                                    <option>Aktif</option>
+                                    <option>Suspended</option>
+                                    <option>Pending</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Users Table -->
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="border-b">
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">
+                                                <input type="checkbox" class="rounded">
+                                            </th>
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Pengguna</th>
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Role</th>
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Tanggal Daftar</th>
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Kursus</th>
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Status</th>
+                                            <th class="text-left py-3 px-4 text-sm font-semibold text-gray-700">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b hover:bg-gray-50">
+                                            <td class="py-3 px-4">
+                                                <input type="checkbox" class="rounded">
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-10 h-10 gradient-primary rounded-full flex items-center justify-center text-white font-bold">
+                                                        AR
+                                                    </div>
+                                                    <div>
+                                                        <p class="font-semibold text-gray-800">Ahmad Rizki</p>
+                                                        <p class="text-xs text-gray-500">ahmad.rizki@gmail.com</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-2 py-1 bg-purple-100 text-purple-700 text-xs rounded-full font-semibold">Student</span>
+                                            </td>
+                                            <td class="py-3 px-4 text-sm text-gray-600">12 Jan 2024</td>
+                                            <td class="py-3 px-4 text-sm text-gray-600">5 Kursus</td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-semibold">Aktif</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center gap-2">
+                                                    <button class="p-1 text-blue-600 hover:bg-blue-50 rounded">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="p-1 text-purple-600 hover:bg-purple-50 rounded">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="p-1 text-red-600 hover:bg-red-50 rounded">
+                                                        <i class="fas fa-ban"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-b hover:bg-gray-50">
+                                            <td class="py-3 px-4">
+                                                <input type="checkbox" class="rounded">
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-10 h-10 gradient-success rounded-full flex items-center justify-center text-white font-bold">
+                                                        SN
+                                                    </div>
+                                                    <div>
+                                                        <p class="font-semibold text-gray-800">Siti Nurhaliza</p>
+                                                        <p class="text-xs text-gray-500">siti.n@digdaya.com</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full font-semibold">Instructor</span>
+                                            </td>
+                                            <td class="py-3 px-4 text-sm text-gray-600">5 Sep 2023</td>
+                                            <td class="py-3 px-4 text-sm text-gray-600">12 Mengajar</td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-semibold">Aktif</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center gap-2">
+                                                    <button class="p-1 text-blue-600 hover:bg-blue-50 rounded">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="p-1 text-purple-600 hover:bg-purple-50 rounded">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="p-1 text-red-600 hover:bg-red-50 rounded">
+                                                        <i class="fas fa-ban"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            
+            analytics: `
+                <!-- Analytics Content -->
+                <div class="p-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <!-- Revenue Chart -->
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4">
+                                <i class="fas fa-chart-line mr-2 text-purple-600"></i>
+                                Revenue Trend
+                            </h3>
+                            <div class="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- User Growth Chart -->
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4">
+                                <i class="fas fa-users mr-2 text-purple-600"></i>
+                                Pertumbuhan Pengguna
+                            </h3>
+                            <div class="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
+                                <canvas id="userChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Top Courses -->
+                    <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">
+                            <i class="fas fa-trophy mr-2 text-purple-600"></i>
+                            Kursus Terpopuler
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
+                                <div class="flex items-center gap-4">
+                                    <span class="text-2xl font-bold text-purple-600">#1</span>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">React Development 2024</p>
+                                        <p class="text-sm text-gray-500">1,234 siswa</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-gray-800">Rp 36.8M</p>
+                                    <p class="text-xs text-green-600">+24%</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
+                                <div class="flex items-center gap-4">
+                                    <span class="text-2xl font-bold text-gray-400">#2</span>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">AI & Machine Learning</p>
+                                        <p class="text-sm text-gray-500">892 siswa</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-gray-800">Rp 44.5M</p>
+                                    <p class="text-xs text-green-600">+18%</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
+                                <div class="flex items-center gap-4">
+                                    <span class="text-2xl font-bold text-gray-400">#3</span>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Digital Marketing UMKM</p>
+                                        <p class="text-sm text-gray-500">2,456 siswa</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-gray-800">Rp 36.8M</p>
+                                    <p class="text-xs text-green-600">+32%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            
+            settings: `
+                <!-- Settings Content -->
+                <div class="p-8">
+                    <div class="bg-white rounded-xl shadow-sm">
+                        <div class="border-b px-6 py-4">
+                            <h3 class="text-lg font-bold text-gray-800">
+                                <i class="fas fa-cog mr-2 text-purple-600"></i>
+                                Pengaturan Platform
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <!-- Settings Tabs -->
+                            <div class="flex gap-6 border-b mb-6">
+                                <button class="pb-3 px-1 font-semibold text-purple-600 border-b-2 border-purple-600">General</button>
+                                <button class="pb-3 px-1 text-gray-600 hover:text-purple-600 transition-colors">Email</button>
+                                <button class="pb-3 px-1 text-gray-600 hover:text-purple-600 transition-colors">Payment</button>
+                                <button class="pb-3 px-1 text-gray-600 hover:text-purple-600 transition-colors">Security</button>
+                                <button class="pb-3 px-1 text-gray-600 hover:text-purple-600 transition-colors">API</button>
+                            </div>
+                            
+                            <!-- General Settings -->
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Platform</label>
+                                    <input type="text" value="DIGDAYA ACADEMY" 
+                                           class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Tagline</label>
+                                    <input type="text" value="Wujudkan Keunggulan Anda" 
+                                           class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Email Support</label>
+                                    <input type="email" value="support@digdaya.com" 
+                                           class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Timezone</label>
+                                    <select class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500">
+                                        <option>Asia/Jakarta (WIB)</option>
+                                        <option>Asia/Makassar (WITA)</option>
+                                        <option>Asia/Jayapura (WIT)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="border-t pt-6">
+                                    <h4 class="font-semibold text-gray-800 mb-4">Feature Toggles</h4>
+                                    <div class="space-y-3">
+                                        <label class="flex items-center justify-between">
+                                            <span class="text-sm text-gray-700">Enable AI Tutor</span>
+                                            <label class="switch">
+                                                <input type="checkbox" checked>
+                                                <span class="slider"></span>
+                                            </label>
+                                        </label>
+                                        <label class="flex items-center justify-between">
+                                            <span class="text-sm text-gray-700">Enable Forum Diskusi</span>
+                                            <label class="switch">
+                                                <input type="checkbox" checked>
+                                                <span class="slider"></span>
+                                            </label>
+                                        </label>
+                                        <label class="flex items-center justify-between">
+                                            <span class="text-sm text-gray-700">Enable Live Class</span>
+                                            <label class="switch">
+                                                <input type="checkbox">
+                                                <span class="slider"></span>
+                                            </label>
+                                        </label>
+                                        <label class="flex items-center justify-between">
+                                            <span class="text-sm text-gray-700">Maintenance Mode</span>
+                                            <label class="switch">
+                                                <input type="checkbox">
+                                                <span class="slider"></span>
+                                            </label>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-end gap-3 pt-6">
+                                    <button class="px-6 py-2 border rounded-lg text-gray-600 hover:bg-gray-50">
+                                        Cancel
+                                    </button>
+                                    <button class="px-6 py-2 gradient-primary text-white rounded-lg hover:shadow-lg transition-all">
+                                        Simpan Perubahan
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+        
+        // Sidebar Navigation with dynamic content loading
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Update active state
+                document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Get menu type
+                const href = this.getAttribute('href').replace('#', '');
+                const text = this.querySelector('span').innerText;
+                
+                // Update page title
+                document.querySelector('main h2').innerText = text;
+                
+                // Update main content
+                const mainContent = document.getElementById('main-content');
+                const currentContent = mainContent.innerHTML;
+                
+                // Keep the header
+                const headerEnd = currentContent.indexOf('</header>') + 9;
+                const header = currentContent.substring(0, headerEnd);
+                
+                // Load new content
+                if (contentTemplates[href]) {
+                    mainContent.innerHTML = header + contentTemplates[href];
+                    
+                    // Re-initialize any JavaScript for the new content
+                    initializeContentScripts();
+                }
+            });
+        });
+        
+        // Initialize content scripts
+        function initializeContentScripts() {
+            // Re-initialize tab navigation
+            document.querySelectorAll('.border-b button').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.border-b button').forEach(t => {
+                        t.classList.remove('border-b-2', 'border-purple-600', 'text-purple-600');
+                        t.classList.add('text-gray-600');
+                    });
+                    this.classList.add('border-b-2', 'border-purple-600', 'text-purple-600');
+                    this.classList.remove('text-gray-600');
+                });
+            });
+            
+            // Re-initialize toggles
+            document.querySelectorAll('.switch input').forEach(toggle => {
+                toggle.addEventListener('change', function() {
+                    const parent = this.closest('.flex').parentElement;
+                    if (this.checked) {
+                        parent.classList.remove('opacity-50');
+                    } else {
+                        parent.classList.add('opacity-50');
+                    }
+                });
+            });
+            
+            // Re-initialize edit buttons
+            document.querySelectorAll('.fa-edit').forEach(btn => {
+                btn.parentElement.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const section = this.closest('.flex').querySelector('.font-semibold');
+                    if (section) {
+                        alert('Editor untuk: ' + section.innerText);
+                    }
+                });
+            });
+        }
+        
+        // Tab Navigation
+        document.querySelectorAll('.border-b button').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.border-b button').forEach(t => t.classList.remove('tab-active', 'text-purple-600'));
+                document.querySelectorAll('.border-b button').forEach(t => t.classList.add('text-gray-600'));
+                this.classList.add('tab-active', 'text-purple-600');
+                this.classList.remove('text-gray-600');
+            });
+        });
+        
+        // Drag and Drop
+        let draggedElement = null;
+        
+        document.querySelectorAll('.fa-grip-vertical').forEach(handle => {
+            handle.parentElement.parentElement.draggable = true;
+            
+            handle.parentElement.parentElement.addEventListener('dragstart', function(e) {
+                draggedElement = this;
+                this.style.opacity = '0.5';
+            });
+            
+            handle.parentElement.parentElement.addEventListener('dragend', function(e) {
+                this.style.opacity = '';
+            });
+            
+            handle.parentElement.parentElement.addEventListener('dragover', function(e) {
+                if (e.preventDefault) {
+                    e.preventDefault();
+                }
+                return false;
+            });
+            
+            handle.parentElement.parentElement.addEventListener('drop', function(e) {
+                if (e.stopPropagation) {
+                    e.stopPropagation();
+                }
+                
+                if (draggedElement !== this) {
+                    const parent = this.parentNode;
+                    const allItems = Array.from(parent.children);
+                    const draggedIndex = allItems.indexOf(draggedElement);
+                    const targetIndex = allItems.indexOf(this);
+                    
+                    if (draggedIndex < targetIndex) {
+                        parent.insertBefore(draggedElement, this.nextSibling);
+                    } else {
+                        parent.insertBefore(draggedElement, this);
+                    }
+                }
+                
+                return false;
+            });
+        });
+        
+        // Edit buttons
+        document.querySelectorAll('.fa-edit').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                alert('Opening editor for: ' + this.closest('.flex').querySelector('.font-semibold').innerText);
+            });
+        });
+        
+        // Toggle switches
+        document.querySelectorAll('.switch input').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const parent = this.closest('.flex').parentElement;
+                if (this.checked) {
+                    parent.classList.remove('opacity-50');
+                } else {
+                    parent.classList.add('opacity-50');
+                }
+            });
+        });
+        
+        // Notification badge animation
+        setInterval(() => {
+            const badge = document.querySelector('.bg-red-500');
+            if (badge) {
+                badge.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    badge.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

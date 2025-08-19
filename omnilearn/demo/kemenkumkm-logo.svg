@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200">
+  <!-- Logo Kementerian UMKM Placeholder -->
+  <g>
+    <!-- Symbol/Icon -->
+    <g transform="translate(20, 30)">
+      <!-- Circular pattern with 8 segments -->
+      <g transform="translate(70, 70)">
+        <!-- Top segments -->
+        <path d="M -30,-10 L -10,-10 L -10,-40 L -30,-40 Z" fill="#5B8FB9"/>
+        <path d="M 10,-10 L 30,-10 L 30,-40 L 10,-40 Z" fill="#5B8FB9"/>
+        
+        <!-- Right segments -->
+        <path d="M 40,-30 L 40,-10 L 70,-10 L 70,-30 Z" fill="#5B8FB9" transform="rotate(90, 0, 0)"/>
+        <path d="M 40,10 L 40,30 L 70,30 L 70,10 Z" fill="#5B8FB9" transform="rotate(90, 0, 0)"/>
+        
+        <!-- Bottom segments -->
+        <path d="M -30,10 L -10,10 L -10,40 L -30,40 Z" fill="#2C5A7B"/>
+        <path d="M 10,10 L 30,10 L 30,40 L 10,40 Z" fill="#2C5A7B"/>
+        
+        <!-- Left segments -->
+        <path d="M -70,-30 L -70,-10 L -40,-10 L -40,-30 Z" fill="#2C5A7B"/>
+        <path d="M -70,10 L -70,30 L -40,30 L -40,10 Z" fill="#2C5A7B"/>
+        
+        <!-- Center circle -->
+        <circle cx="0" cy="0" r="15" fill="#D4A434"/>
+      </g>
+    </g>
+    
+    <!-- Text -->
+    <g transform="translate(200, 50)">
+      <text x="0" y="30" font-family="Arial, sans-serif" font-size="42" font-weight="bold" fill="#2C5A7B">
+        KEMENTERIAN UMKM
+      </text>
+      <text x="0" y="70" font-family="Arial, sans-serif" font-size="32" fill="#2C5A7B">
+        REPUBLIK INDONESIA
+      </text>
+    </g>
+  </g>
+</svg>

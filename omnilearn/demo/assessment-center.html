@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Center - DIGDAYA ACADEMY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        :root {
+            --primary-purple: #8B7FD7;
+            --primary-blue: #6B8CE8;
+            --primary-teal: #4ECDC4;
+            --accent-coral: #FF8A9A;
+            --accent-yellow: #FFD700;
+        }
+        
+        .gradient-primary {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-blue) 100%);
+        }
+        
+        .gradient-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .gradient-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+        
+        .gradient-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .question-card {
+            transition: all 0.3s;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .option-card {
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .option-card:hover {
+            background: #f3f4f6;
+        }
+        
+        .option-card.selected {
+            background: #ede9fe;
+            border-color: var(--primary-purple);
+        }
+        
+        .option-card.correct {
+            background: #d1fae5;
+            border-color: #10b981;
+        }
+        
+        .option-card.incorrect {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+        
+        .timer-warning {
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        .code-editor {
+            background: #1e293b;
+            color: #94a3b8;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        .difficulty-badge {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-weight: 600;
+        }
+        
+        .difficulty-easy {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .difficulty-medium {
+            background: #fed7aa;
+            color: #92400e;
+        }
+        
+        .difficulty-hard {
+            background: #fecaca;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="glass-effect shadow-2xl fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-32">
+                <div class="flex items-center space-x-10">
+                    <div class="flex items-center">
+                        <a href="index.html" class="flex items-center gap-4">
+                            <img src="digdaya-logo.png" alt="DIGDAYA ACADEMY" class="h-48">
+                            <div class="h-12 w-px bg-gray-300"></div>
+                            <img src="kemenkumkm-logo.png" alt="Kementerian UMKM" class="h-8">
+                        </a>
+                    </div>
+                    
+                    <div class="hidden lg:flex items-center space-x-1">
+                        <a href="index.html" class="text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium transition-colors rounded-lg hover:bg-purple-50">Beranda</a>
+                        <a href="marketplace.html" class="text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium transition-colors rounded-lg hover:bg-purple-50">Kursus</a>
+                        <a href="#" class="gradient-text px-4 py-2 text-sm font-semibold transition-all rounded-lg bg-purple-50">Assessment</a>
+                        <a href="ai-demo.html" class="text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium transition-colors rounded-lg hover:bg-purple-50">AI Tutor</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-purple-600 p-2 rounded-lg hover:bg-purple-50 transition-all">
+                        <i class="fas fa-bell text-lg"></i>
+                    </button>
+                    <div class="flex items-center space-x-3">
+                        <img src="https://via.placeholder.com/40" alt="User" class="w-10 h-10 rounded-full">
+                        <span class="text-gray-700 font-medium">Ahmad S.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-36 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Page Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Assessment Center</h1>
+                <p class="text-gray-600">Test your knowledge and earn certificates</p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="bg-white rounded-xl shadow-lg mb-6">
+                <div class="border-b">
+                    <div class="flex space-x-8 px-6">
+                        <button class="py-4 px-2 border-b-2 border-purple-600 text-purple-600 font-medium">
+                            Available Tests
+                        </button>
+                        <button class="py-4 px-2 text-gray-600 hover:text-purple-600 font-medium">
+                            In Progress
+                        </button>
+                        <button class="py-4 px-2 text-gray-600 hover:text-purple-600 font-medium">
+                            Completed
+                        </button>
+                        <button class="py-4 px-2 text-gray-600 hover:text-purple-600 font-medium">
+                            Certificates
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Tests Grid -->
+            <div id="availableTests" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Test Card 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="gradient-primary h-2"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-lg font-semibold text-gray-900">React Fundamentals</h3>
+                            <span class="difficulty-badge difficulty-easy">Easy</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Test your knowledge of React basics including components, props, and state.</p>
+                        
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div class="flex items-center justify-between">
+                                <span><i class="fas fa-question-circle mr-2"></i>30 Questions</span>
+                                <span><i class="fas fa-clock mr-2"></i>45 min</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span><i class="fas fa-trophy mr-2"></i>Passing: 70%</span>
+                                <span><i class="fas fa-redo mr-2"></i>3 attempts</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="startQuiz('react-fundamentals')" class="gradient-primary text-white w-full py-2 rounded-lg font-medium hover:shadow-lg transition-all">
+                            Start Assessment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Test Card 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="gradient-warning h-2"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-lg font-semibold text-gray-900">JavaScript Advanced</h3>
+                            <span class="difficulty-badge difficulty-medium">Medium</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Advanced JavaScript concepts including async/await, closures, and prototypes.</p>
+                        
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div class="flex items-center justify-between">
+                                <span><i class="fas fa-question-circle mr-2"></i>40 Questions</span>
+                                <span><i class="fas fa-clock mr-2"></i>60 min</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span><i class="fas fa-trophy mr-2"></i>Passing: 75%</span>
+                                <span><i class="fas fa-redo mr-2"></i>2 attempts</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="startQuiz('js-advanced')" class="gradient-warning text-white w-full py-2 rounded-lg font-medium hover:shadow-lg transition-all">
+                            Start Assessment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Test Card 3 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="gradient-danger h-2"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-lg font-semibold text-gray-900">Full Stack Development</h3>
+                            <span class="difficulty-badge difficulty-hard">Hard</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Comprehensive test covering frontend, backend, databases, and deployment.</p>
+                        
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div class="flex items-center justify-between">
+                                <span><i class="fas fa-question-circle mr-2"></i>50 Questions</span>
+                                <span><i class="fas fa-clock mr-2"></i>90 min</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span><i class="fas fa-trophy mr-2"></i>Passing: 80%</span>
+                                <span><i class="fas fa-redo mr-2"></i>1 attempt</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="startQuiz('fullstack')" class="gradient-danger text-white w-full py-2 rounded-lg font-medium hover:shadow-lg transition-all">
+                            Start Assessment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coding Challenge Card -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="bg-gradient-to-r from-purple-600 to-pink-600 h-2"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-lg font-semibold text-gray-900">Algorithm Challenge</h3>
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full font-semibold">
+                                <i class="fas fa-code mr-1"></i>Coding
+                            </span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Solve algorithmic problems and optimize your solutions.</p>
+                        
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div class="flex items-center justify-between">
+                                <span><i class="fas fa-tasks mr-2"></i>5 Problems</span>
+                                <span><i class="fas fa-clock mr-2"></i>120 min</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span><i class="fas fa-code mr-2"></i>JS/Python</span>
+                                <span><i class="fas fa-star mr-2"></i>100 points</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="startCodingChallenge()" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white w-full py-2 rounded-lg font-medium hover:shadow-lg transition-all">
+                            Start Challenge
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 gradient-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clipboard-check text-white text-xl"></i>
+                        </div>
+                        <span class="text-sm text-green-600 font-medium">+5 this week</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">24</h3>
+                    <p class="text-gray-600 text-sm">Tests Completed</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 gradient-success rounded-lg flex items-center justify-center">
+                            <i class="fas fa-percentage text-white text-xl"></i>
+                        </div>
+                        <span class="text-sm text-green-600 font-medium">Above average</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">85%</h3>
+                    <p class="text-gray-600 text-sm">Average Score</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 gradient-warning rounded-lg flex items-center justify-center">
+                            <i class="fas fa-certificate text-white text-xl"></i>
+                        </div>
+                        <span class="text-sm text-orange-600 font-medium">2 pending</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">12</h3>
+                    <p class="text-gray-600 text-sm">Certificates Earned</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-fire text-white text-xl"></i>
+                        </div>
+                        <span class="text-sm text-purple-600 font-medium">Keep it up!</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900">7</h3>
+                    <p class="text-gray-600 text-sm">Day Streak</p>
+                </div>
+            </div>
+
+            <!-- Quiz Interface (Initially Hidden) -->
+            <div id="quizInterface" class="hidden">
+                <!-- Quiz Header -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900" id="quizTitle">React Fundamentals Assessment</h2>
+                            <p class="text-gray-600">Answer all questions to complete the assessment</p>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <!-- Timer -->
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-gray-900" id="timer">45:00</div>
+                                <p class="text-xs text-gray-600">Time Remaining</p>
+                            </div>
+                            <!-- Progress -->
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-purple-600">
+                                    <span id="currentQuestion">1</span>/<span id="totalQuestions">30</span>
+                                </div>
+                                <p class="text-xs text-gray-600">Questions</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="mt-4">
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="gradient-primary h-2 rounded-full transition-all duration-300" id="progressBar" style="width: 3.33%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+                    <div class="mb-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="bg-purple-100 text-purple-800 text-sm px-3 py-1 rounded-full font-medium">
+                                Question <span id="qNumber">1</span>
+                            </span>
+                            <span class="difficulty-badge difficulty-easy">Easy</span>
+                            <span class="bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded-full">
+                                <i class="fas fa-tag mr-1"></i>Components
+                            </span>
+                        </div>
+                        
+                        <h3 class="text-xl font-semibold text-gray-900 mb-6" id="questionText">
+                            What is the correct way to create a functional component in React?
+                        </h3>
+                    </div>
+
+                    <!-- Multiple Choice Options -->
+                    <div class="space-y-3" id="optionsContainer">
+                        <div class="option-card border-2 border-gray-200 rounded-lg p-4 flex items-start gap-3">
+                            <input type="radio" name="answer" id="option1" class="mt-1">
+                            <label for="option1" class="flex-1 cursor-pointer">
+                                <code class="text-sm">function MyComponent() { return &lt;div&gt;Hello&lt;/div&gt; }</code>
+                            </label>
+                        </div>
+                        
+                        <div class="option-card border-2 border-gray-200 rounded-lg p-4 flex items-start gap-3">
+                            <input type="radio" name="answer" id="option2" class="mt-1">
+                            <label for="option2" class="flex-1 cursor-pointer">
+                                <code class="text-sm">class MyComponent { render() { return &lt;div&gt;Hello&lt;/div&gt; } }</code>
+                            </label>
+                        </div>
+                        
+                        <div class="option-card border-2 border-gray-200 rounded-lg p-4 flex items-start gap-3">
+                            <input type="radio" name="answer" id="option3" class="mt-1">
+                            <label for="option3" class="flex-1 cursor-pointer">
+                                <code class="text-sm">const MyComponent = &lt;div&gt;Hello&lt;/div&gt;</code>
+                            </label>
+                        </div>
+                        
+                        <div class="option-card border-2 border-gray-200 rounded-lg p-4 flex items-start gap-3">
+                            <input type="radio" name="answer" id="option4" class="mt-1">
+                            <label for="option4" class="flex-1 cursor-pointer">
+                                <code class="text-sm">MyComponent = () =&gt; ( &lt;div&gt;Hello&lt;/div&gt; )</code>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex justify-between items-center mt-8">
+                        <button onclick="previousQuestion()" class="text-gray-600 hover:text-purple-600 font-medium flex items-center gap-2">
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        
+                        <div class="flex gap-2">
+                            <button onclick="flagQuestion()" class="text-gray-600 hover:text-orange-600 px-4 py-2 border rounded-lg">
+                                <i class="fas fa-flag"></i> Flag for Review
+                            </button>
+                            <button onclick="clearAnswer()" class="text-gray-600 hover:text-red-600 px-4 py-2 border rounded-lg">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                        
+                        <button onclick="nextQuestion()" class="gradient-primary text-white px-6 py-2 rounded-lg font-medium hover:shadow-lg">
+                            Next <i class="fas fa-chevron-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question Navigator -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="font-semibold text-gray-900 mb-4">Question Navigator</h3>
+                    <div class="grid grid-cols-10 gap-2" id="questionNav">
+                        <!-- Question buttons will be generated here -->
+                    </div>
+                    
+                    <div class="mt-4 flex items-center gap-6 text-sm">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 bg-green-500 rounded"></div>
+                            <span>Answered</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 bg-orange-500 rounded"></div>
+                            <span>Flagged</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 bg-purple-500 rounded"></div>
+                            <span>Current</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 bg-gray-200 rounded"></div>
+                            <span>Not Visited</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-end gap-3">
+                        <button onclick="saveAndExit()" class="text-gray-600 hover:text-gray-800 px-6 py-2 border rounded-lg font-medium">
+                            Save & Exit
+                        </button>
+                        <button onclick="submitQuiz()" class="gradient-success text-white px-6 py-2 rounded-lg font-medium hover:shadow-lg">
+                            Submit Assessment
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section (Initially Hidden) -->
+            <div id="resultsSection" class="hidden">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="text-center mb-8">
+                        <div class="w-32 h-32 gradient-success rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-check text-white text-5xl"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-2">Assessment Completed!</h2>
+                        <p class="text-gray-600">You've successfully completed the React Fundamentals assessment</p>
+                    </div>
+                    
+                    <!-- Score Display -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="text-center p-6 bg-gray-50 rounded-lg">
+                            <h3 class="text-4xl font-bold text-purple-600 mb-2">85%</h3>
+                            <p class="text-gray-600">Your Score</p>
+                        </div>
+                        <div class="text-center p-6 bg-gray-50 rounded-lg">
+                            <h3 class="text-4xl font-bold text-green-600 mb-2">26/30</h3>
+                            <p class="text-gray-600">Correct Answers</p>
+                        </div>
+                        <div class="text-center p-6 bg-gray-50 rounded-lg">
+                            <h3 class="text-4xl font-bold text-blue-600 mb-2">38:42</h3>
+                            <p class="text-gray-600">Time Taken</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Performance Chart -->
+                    <div class="mb-8">
+                        <h3 class="font-semibold text-gray-900 mb-4">Performance by Topic</h3>
+                        <canvas id="performanceChart" height="100"></canvas>
+                    </div>
+                    
+                    <!-- Actions -->
+                    <div class="flex justify-center gap-4">
+                        <button onclick="viewDetailedResults()" class="text-purple-600 hover:text-purple-700 px-6 py-2 border border-purple-600 rounded-lg font-medium">
+                            View Detailed Results
+                        </button>
+                        <button onclick="downloadCertificate()" class="gradient-primary text-white px-6 py-2 rounded-lg font-medium hover:shadow-lg">
+                            <i class="fas fa-download mr-2"></i>Download Certificate
+                        </button>
+                        <button onclick="shareResults()" class="text-gray-600 hover:text-gray-800 px-6 py-2 border rounded-lg font-medium">
+                            <i class="fas fa-share mr-2"></i>Share Results
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestionIndex = 0;
+        let totalQuestions = 30;
+        let answers = {};
+        let flaggedQuestions = new Set();
+        let timeRemaining = 45 * 60; // 45 minutes in seconds
+        let timerInterval;
+
+        // Initialize question navigator
+        function initQuestionNav() {
+            const navContainer = document.getElementById('questionNav');
+            for (let i = 1; i <= totalQuestions; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'w-10 h-10 rounded-lg bg-gray-200 hover:bg-gray-300 font-medium text-sm';
+                btn.textContent = i;
+                btn.onclick = () => goToQuestion(i - 1);
+                navContainer.appendChild(btn);
+            }
+            updateQuestionNav();
+        }
+
+        // Update question navigator
+        function updateQuestionNav() {
+            const buttons = document.querySelectorAll('#questionNav button');
+            buttons.forEach((btn, index) => {
+                btn.className = 'w-10 h-10 rounded-lg font-medium text-sm';
+                if (index === currentQuestionIndex) {
+                    btn.className += ' bg-purple-500 text-white';
+                } else if (answers[index]) {
+                    btn.className += ' bg-green-500 text-white';
+                } else if (flaggedQuestions.has(index)) {
+                    btn.className += ' bg-orange-500 text-white';
+                } else {
+                    btn.className += ' bg-gray-200 hover:bg-gray-300';
+                }
+            });
+        }
+
+        // Start Quiz
+        function startQuiz(quizId) {
+            document.getElementById('availableTests').classList.add('hidden');
+            document.getElementById('quizInterface').classList.remove('hidden');
+            initQuestionNav();
+            startTimer();
+        }
+
+        // Start Coding Challenge
+        function startCodingChallenge() {
+            alert('Coding challenge interface would open here');
+        }
+
+        // Timer function
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                document.getElementById('timer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeRemaining <= 300) { // Last 5 minutes
+                    document.getElementById('timer').classList.add('text-red-600', 'timer-warning');
+                }
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        // Navigation functions
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                updateQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            // Save current answer
+            const selectedOption = document.querySelector('input[name="answer"]:checked');
+            if (selectedOption) {
+                answers[currentQuestionIndex] = selectedOption.id;
+            }
+            
+            if (currentQuestionIndex < totalQuestions - 1) {
+                currentQuestionIndex++;
+                updateQuestion();
+            }
+        }
+
+        function goToQuestion(index) {
+            currentQuestionIndex = index;
+            updateQuestion();
+        }
+
+        function updateQuestion() {
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('qNumber').textContent = currentQuestionIndex + 1;
+            document.getElementById('progressBar').style.width = ((currentQuestionIndex + 1) / totalQuestions * 100) + '%';
+            
+            // Clear previous selection
+            document.querySelectorAll('input[name="answer"]').forEach(input => {
+                input.checked = false;
+            });
+            
+            // Restore saved answer if exists
+            if (answers[currentQuestionIndex]) {
+                document.getElementById(answers[currentQuestionIndex]).checked = true;
+            }
+            
+            updateQuestionNav();
+        }
+
+        function flagQuestion() {
+            if (flaggedQuestions.has(currentQuestionIndex)) {
+                flaggedQuestions.delete(currentQuestionIndex);
+            } else {
+                flaggedQuestions.add(currentQuestionIndex);
+            }
+            updateQuestionNav();
+        }
+
+        function clearAnswer() {
+            document.querySelectorAll('input[name="answer"]').forEach(input => {
+                input.checked = false;
+            });
+            delete answers[currentQuestionIndex];
+            updateQuestionNav();
+        }
+
+        function saveAndExit() {
+            if (confirm('Your progress will be saved. Are you sure you want to exit?')) {
+                clearInterval(timerInterval);
+                document.getElementById('quizInterface').classList.add('hidden');
+                document.getElementById('availableTests').classList.remove('hidden');
+            }
+        }
+
+        function submitQuiz() {
+            if (confirm('Are you sure you want to submit your assessment?')) {
+                clearInterval(timerInterval);
+                document.getElementById('quizInterface').classList.add('hidden');
+                document.getElementById('resultsSection').classList.remove('hidden');
+                showResults();
+            }
+        }
+
+        function showResults() {
+            // Draw performance chart
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Components', 'State & Props', 'Lifecycle', 'Hooks', 'Events', 'Routing'],
+                    datasets: [{
+                        label: 'Score %',
+                        data: [90, 85, 75, 95, 80, 70],
+                        backgroundColor: 'rgba(139, 127, 215, 0.8)',
+                        borderColor: 'rgba(139, 127, 215, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        function viewDetailedResults() {
+            alert('Detailed results view would open here');
+        }
+
+        function downloadCertificate() {
+            alert('Certificate download would start here');
+        }
+
+        function shareResults() {
+            alert('Share dialog would open here');
+        }
+
+        // Handle option selection
+        document.querySelectorAll('.option-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+                
+                document.querySelectorAll('.option-card').forEach(c => {
+                    c.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+    </script>
+</body>
+</html>
